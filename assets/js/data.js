@@ -10,10 +10,12 @@
    ========================================================= */
 
 const PROFILE = {
+  theme: "light",                     // 색 테마: "light"(밝은 기본) | "navy"(딥 네이비) | "slate"(슬레이트) | "warm"(웜 차콜)
   logo: "YOUR",                       // 왼쪽 위 로고 글자
   nameLines: ["YOUR", "NAME"],        // 메인 큰 이름 (두 줄)
   koreanName: "이름",
   role: "Unity Client Developer",
+  heroLead: "끝까지 확인하는 개발자",   // 메인 이름 위 한 줄
   tagline: "<b>손끝의 입력이 화면에 닿기까지.</b><br>프레임 하나, 동기화 한 번을 끝까지 확인하는 개발자입니다.",
   stats: [                            // 이름 아래 대표 수치 3개
     { value: "Steam 출시 1", label: "완성·출시한 게임" },
@@ -21,13 +23,33 @@ const PROFILE = {
     { value: "8인 동기화", label: "멀티플레이" }
   ],
   tags: ["Unity 6", "C#", "Photon / NGO", "Game Client"],
+  heroSkills: ["Unity 6", "C#", "Photon PUN2", "Netcode for GameObjects", "Unity Profiler", "Git"],  // 메인에 보일 대표 기술 (한두 줄)
   email: "you@example.com",
   github: "https://github.com/yourname",
   blog: "",                           // 없으면 비워 두기
   resume: "",                         // 이력서 PDF 경로 (예: assets/media/resume.pdf)
+  photo: "",                          // 프로필 사진 (예: assets/media/profile.jpg). 비우면 이니셜이 보임
+  field: "Unity 클라이언트 개발 (게임 · 실시간 3D)",
+  school: "OO대학교 / 컴퓨터공학과",
+  aboutHeadline: "“끝까지 확인하는” 습관으로, 팀이 믿고 맡길 수 있는 클라이언트 개발자 <b>이름</b>입니다.",
+  strengths: [                        // About 아래 강점 카드 2개
+    { icon: "🔍", title: "측정하고, 고치고, 다시 측정합니다.", desc: "느낌이 아니라 Profiler 수치와 재현 영상으로 문제를 확인하고 결과를 남깁니다." },
+    { icon: "🤝", title: "근거를 보여주며 함께 정합니다.", desc: "의견을 낼 때 프로토타입과 데이터를 같이 가져가고, 팀원의 결정을 존중하며 맞춰 갑니다." }
+  ],
   about: [
     "게임을 만들며 가장 오래 붙잡는 건 <b>“왜 이렇게 보이지?”</b>라는 질문입니다.",
     "증상을 재현하고, 원인을 측정하고, 고친 뒤 다시 측정하는 과정을 기록으로 남깁니다."
+  ],
+  /* Career & Contact 섹션 — 해당 없는 항목은 [] 로 비워 두면 숨겨집니다 */
+  career: [
+    { group: "교육", items: [
+      { period: "2026.01 – 2026.12", title: "OO 게임 개발 부트캠프", desc: "Unity 클라이언트 과정 수료 · 팀 프로젝트 3회" },
+      { period: "2020.03 – 2026.02", title: "OO대학교 컴퓨터공학과", desc: "졸업 (학점 0.0 / 4.5)" }
+    ]},
+    { group: "자격 · 수상", items: [
+      { period: "2026.10", title: "OO 게임잼 우수상", desc: "48시간 · 4인 팀 · 클라이언트 담당" },
+      { period: "2025.06", title: "정보처리기사", desc: "한국산업인력공단" }
+    ]}
   ],
   skills: [
     { group: "Engine / Language", items: ["Unity 6", "C#", "HLSL 기초", "C++ (자료구조/알고리즘)"] },
@@ -52,6 +74,7 @@ const PROJECTS = [
     video: "",                        // 대표 영상 (mp4)
     thumb: "",                        // 영상이 없을 때 쓸 이미지 (선택)
     scene: "a",                       // 자리표시 색: a / b / c / d / e
+    gallery: [],                      // 메인 스크린샷 띠에 흐를 이미지/GIF (예: ["assets/media/a-1.jpg", "assets/media/a-2.gif"])
     summary: "Unity 6 · Photon 기반 <b>2~4인 협동 액션</b>. 보스 패턴과 전투 시스템, 접속·재접속 동기화를 맡아 <b>Steam에 출시</b>했습니다.",
     highlights: [
       "몬스터 500마리 구간 <b>12 → 60fps</b> (오브젝트 풀링 + 공간 분할, 빌드 측정)",
