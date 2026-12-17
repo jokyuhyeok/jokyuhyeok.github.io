@@ -13,7 +13,17 @@ const isVideo = src => /\.(mp4|webm|mov)(\?|$)/i.test(src || "");
 
 /* 영상/이미지/자리표시 중 하나를 그립니다.
    opts.autoplay: 자동재생 / opts.hover: 마우스를 올리면 재생 / opts.label: 자리표시 글자 */
+// 유튜브 주소면 영상 ID를 돌려줍니다 (youtu.be/ID, youtube.com/watch?v=ID)
+const ytId = src => ((src || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1];
+const ytThumb = src => ytId(src) ? `https://i.ytimg.com/vi/${ytId(src)}/hqdefault.jpg` : "";
+
 function mediaHTML(src, scene = "a", opts = {}) {
+  const yt = ytId(src);
+  if (yt && opts.embed) {
+    const q = opts.autoplay ? "autoplay=1&mute=1&" : "";
+    return `<div class="media"><iframe src="https://www.youtube.com/embed/${yt}?${q}rel=0&playsinline=1" title="플레이 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
+  }
+  if (yt) src = ytThumb(src);                       // 카드·띠에서는 유튜브 썸네일 이미지
   if (src && isVideo(src)) {
     const auto = opts.autoplay ? "autoplay" : "";
     const ctl = opts.controls ? "controls" : "";

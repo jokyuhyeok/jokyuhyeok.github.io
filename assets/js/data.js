@@ -13,7 +13,7 @@ const PROFILE = {
   theme: "light",                     // 색 테마: "light"(밝은 기본) | "navy"(딥 네이비) | "slate"(슬레이트) | "warm"(웜 차콜)
   logo: "YOUR",                       // 왼쪽 위 로고 글자
   nameLines: ["YOUR", "NAME"],        // 메인 큰 이름 (두 줄)
-  koreanName: "이름",
+  koreanName: "조규혁",
   role: "Unity Client Developer",
   heroLead: "끝까지 확인하는 개발자",   // 메인 이름 위 한 줄
   tagline: "<b>손끝의 입력이 화면에 닿기까지.</b><br>프레임 하나, 동기화 한 번을 끝까지 확인하는 개발자입니다.",
@@ -23,7 +23,7 @@ const PROFILE = {
     { value: "8인 동기화", label: "멀티플레이" }
   ],
   tags: ["Unity 6", "C#", "Photon / NGO", "Game Client"],
-  heroSkills: ["Unity 6", "C#", "Photon PUN2", "Netcode for GameObjects", "Unity Profiler", "Git"],  // 메인에 보일 대표 기술 (한두 줄)
+  heroSkills: ["Unity 6", "C#", "Cinemachine", "ScriptableObject", "Unity Profiler", "디자인 패턴"],  // 메인에 보일 대표 기술 (한두 줄)
   email: "you@example.com",
   github: "https://github.com/yourname",
   blog: "",                           // 없으면 비워 두기
@@ -31,7 +31,7 @@ const PROFILE = {
   photo: "",                          // 프로필 사진 (예: assets/media/profile.jpg). 비우면 이니셜이 보임
   field: "Unity 클라이언트 개발 (게임 · 실시간 3D)",
   school: "OO대학교 / 컴퓨터공학과",
-  aboutHeadline: "“끝까지 확인하는” 습관으로, 팀이 믿고 맡길 수 있는 클라이언트 개발자 <b>이름</b>입니다.",
+  aboutHeadline: "“끝까지 확인하는” 습관으로, 팀이 믿고 맡길 수 있는 클라이언트 개발자 <b>조규혁</b>입니다.",
   strengths: [                        // About 아래 강점 카드 2개
     { icon: "🔍", title: "측정하고, 고치고, 다시 측정합니다.", desc: "느낌이 아니라 Profiler 수치와 재현 영상으로 문제를 확인하고 결과를 남깁니다." },
     { icon: "🤝", title: "근거를 보여주며 함께 정합니다.", desc: "의견을 낼 때 프로토타입과 데이터를 같이 가져가고, 팀원의 결정을 존중하며 맞춰 갑니다." }
@@ -58,156 +58,236 @@ const PROFILE = {
   ]
 };
 
+/* 프로젝트 목록 — 위에서부터 순서대로 보입니다.
+   detail: false 인 프로젝트는 목록 카드만 보이고 상세 페이지가 없습니다.
+   video 에 유튜브 주소를 넣으면 메인/상세에서 유튜브 영상이, 카드에서는 유튜브 썸네일이 보입니다. */
 const PROJECTS = [
   {
-    id: "project-a",
-    featured: true,                   // true면 메인 화면 자동재생 영상에 나옴
-    title: "프로젝트 A",
-    subtitle: "협동 보스 러시 액션",
-    showcaseLine: "보스 3종을 돌파하는 2~4인 협동 액션",
-    status: "STEAM 출시",             // 목록 카드 배지 (출시/완성/개발 중 …)
-    released: true,                   // 목록의 '출시' 필터에 포함
-    team: "team",                     // "team" 또는 "solo"
-    period: "2026.03 – 2026.08",
-    members: "4인 팀",
-    myRole: "클라이언트 리드 / 전투·네트워크 담당",
-    video: "",                        // 대표 영상 (mp4)
-    thumb: "",                        // 영상이 없을 때 쓸 이미지 (선택)
-    scene: "a",                       // 자리표시 색: a / b / c / d / e
-    gallery: [],                      // 메인 스크린샷 띠에 흐를 이미지/GIF (예: ["assets/media/a-1.jpg", "assets/media/a-2.gif"])
-    summary: "Unity 6 · Photon 기반 <b>2~4인 협동 액션</b>. 보스 패턴과 전투 시스템, 접속·재접속 동기화를 맡아 <b>Steam에 출시</b>했습니다.",
+    id: "magic-mayhem",
+    featured: true,                   // true면 메인 화면 대표 영상에 나옴
+    title: "마법은 언제나 대소동!?",
+    subtitle: "3D 서브컬처 액션 (PC)",
+    showcaseLine: "두 캐릭터를 번갈아 쓰며 보스까지 싸우는 3D 액션",
+    status: "팀 프로젝트",
+    released: false,
+    team: "team",
+    period: "2026.11.04 – 2026.12.01 (약 4주)",
+    members: "5인 (기획 1 · 클라이언트 4)",
+    myRole: "근거리 플레이어 · 3D 모델링",
+    video: "https://youtu.be/xRq9ohJxHfI",
+    videoEmbed: false,                // 이 영상은 유튜브에서 '퍼가기'가 막혀 있어 썸네일 + 링크로 보여 줌 (퍼가기 허용 후 지우기)
+    thumb: "",
+    scene: "e",
+    gallery: [],
+    summary: "두 캐릭터를 언제든 바꿔 가며 싸우는 <b>3D 서브컬처 액션</b>. 동작 데이터 구조, 행동 충돌 규칙, 상황별 카메라와 그 최적화를 맡았습니다.",
     highlights: [
-      "몬스터 500마리 구간 <b>12 → 60fps</b> (오브젝트 풀링 + 공간 분할, 빌드 측정)",
-      "늦게 들어온 플레이어 상태 불일치 <b>0건</b> (RPC → Room Properties 전환)",
-      "FSM + ScriptableObject로 보스 패턴 데이터화, 기획자 직접 수정"
+      "카메라 가림 검사 <b>2.9ms → 0.003ms</b>, 3초마다 생기던 <b>34ms 멈춤 제거</b> (Profiler)",
+      "동작 데이터 <b>8개 · 구간 31개</b>를 실행 코드 수정 없이 조립 (ScriptableObject)",
+      "우선순위 규칙 + 입력 예약으로 공격·스킬·회피·피격 충돌 해결"
     ],
-    tech: ["Unity 6", "Photon PUN2", "C#", "Steamworks"],
-    links: { github: "https://github.com/yourname/project-a", video: "", store: "" },
+    tech: ["Unity 6", "C#", "Cinemachine", "ScriptableObject", "Magica Cloth 2"],
+    links: { github: "", video: "https://youtu.be/xRq9ohJxHfI", store: "" },
 
     /* ---- 상세: 요약 탭 ---- */
-    overview: "보스 세 마리를 순서대로 쓰러뜨리는 협동 액션입니다. 저는 전투 시스템과 네트워크 동기화를 맡았고, 출시 전 성능 최적화를 이끌었습니다.",
+    overview: "두 캐릭터를 번갈아 사용하며 강화하고, 보스 처치까지 진행하는 3D 액션 게임입니다. 언제든 캐릭터를 바꿔 끊김 없이 싸우고, 두 캐릭터가 이어 가는 연계 공격의 쾌감을 목표로 했습니다.",
     myWork: [
-      "보스 AI (FSM) 와 패턴 데이터 에디터",
-      "Photon 기반 방 생성·입장·재접속 흐름",
-      "오브젝트 풀링, 공간 분할 충돌 검사",
-      "빌드 파이프라인과 Steam 업로드"
+      "애니메이션 구간과 타이밍 이벤트를 데이터로 조립하는 동작 구조 설계",
+      "우선순위 규칙과 입력 예약으로 공격·스킬·회피·피격 간 행동 충돌 해결",
+      "Cinemachine 기반 상황별 카메라 (탐험·전투·보스전)와 카메라 가림 문제 해결",
+      "Profiler 분석으로 카메라 가림 검사의 프레임 저하·끊김 최적화",
+      "Claude Code를 이용한 3D 모델 적용 · Magica Cloth 2"
     ],
     results: [
-      { value: "60fps", label: "몬스터 500마리 구간" },
-      { value: "0건", label: "늦은 입장 상태 불일치" },
-      { value: "4.1→0.2s", label: "입장 후 동기화 시간" }
+      { value: "0.003ms", label: "프레임당 가림 검사 (2.9ms에서)" },
+      { value: "없음", label: "3초마다 34ms 화면 멈춤" },
+      { value: "31구간", label: "동작 데이터 8개로 조립" }
     ],
 
     /* ---- 상세: 만든 것 탭 ---- */
     features: [
-      { title: "보스 패턴 FSM", desc: "패턴 3종 · 페이즈 전환", media: "", scene: "a",
-        detail: "Idle → Chase → Pattern → Groggy 상태를 FSM으로 나누고, 체력 구간마다 페이즈를 바꿉니다." },
-      { title: "네트워크 — 상태와 이벤트 나누기", desc: "Room Properties · RPC 구분", media: "", scene: "b",
-        detail: "계속 유지돼야 하는 값(HP, 페이즈)은 Room Properties, 순간의 연출(타격 이펙트)은 RPC로 나눴습니다." },
-      { title: "오브젝트 풀링", desc: "네트워크 객체까지 재사용",
-        code: "public class Pool<T> where T : Component\n{\n    readonly Stack<T> _free = new();\n    public T Get() => _free.Count > 0 ? _free.Pop() : Create();\n    public void Release(T t) { t.gameObject.SetActive(false); _free.Push(t); }\n}",
-        detail: "생성/파괴 대신 재사용해서 전투 중 GC 스파이크를 없앴습니다." },
-      { title: "공간 분할 충돌 검사", desc: "500마리 구간 60fps 유지", media: "", scene: "d",
-        detail: "맵을 격자로 나누고 같은/인접 칸끼리만 거리 검사를 해서 검사 횟수를 줄였습니다." },
-      { title: "패턴 데이터 에디터", desc: "기획자가 직접 수정",
-        code: "[CreateAssetMenu(menuName = \"Boss/Data\")]\npublic class BossData : ScriptableObject\n{\n    public Phase[] phases;\n    public float enrageHp;\n}",
-        detail: "ScriptableObject + 커스텀 인스펙터로 패턴 순서·쿨타임을 코드 수정 없이 바꿀 수 있게 했습니다." }
+      { title: "동작 데이터 조립 구조", desc: "데이터 8개 · 구간 31개",
+        code: "// 진행도가 At을 지났고, 아직 실행 안 한 이벤트만 실행\nfor (int i = 0; i < effects.Length && i < 64; i++)\n{\n    ulong bit = 1UL << i;\n    if (Progress < effects[i].At || (_playedEffects & bit) != 0) continue;\n\n    _playedEffects |= bit;\n    effects[i].Spawn(_motor.transform, _hitbox);\n}",
+        detail: "스킬을 [발도] → [순간이동 베기] x 5 → [납도 폭발]처럼 <b>애니메이션 구간 목록</b>으로 만들고 순서대로 재생합니다.<br><br>애니메이션 에셋이 부족해 클립을 구간별로 잘라 재사용해야 했는데, Animation Event는 타이밍이 클립에 묶여 있어 구간마다 다른 타이밍을 줄 수 없었습니다. 그래서 이펙트·사운드·카메라 이벤트를 클립이 아니라 <b>구간에 정규화 시간(0~1)</b>으로 저장했습니다.<br><br>구간 재생은 Animator의 공용 상태 3칸에 클립만 바꿔 끼우는 방식(AnimatorOverrideController)이라, 새 동작을 추가해도 Animator 파일은 수정하지 않습니다. 이벤트 실행 여부는 <code>ulong</code> 비트마스크로 기록해 프레임이 건너뛰어도 빠지거나 두 번 실행되지 않습니다.<br><br><b>결과</b>: 스킬 3개, 강화 스킬 2개, 반격 등 데이터 8개 · 구간 31개를 같은 구조로 만들었고, 강화는 데이터만 교체했습니다." },
+      { title: "행동 우선순위 관리자", desc: "교체 > 피격 > 회피 > 공격·스킬",
+        code: "// 허락 규칙: 위에서부터 검사해 처음 맞는 줄로 결정\nprivate bool CanBegin(PlayerBActionType next)\n{\n    if (CurrentAction == PlayerBActionType.None) return true;\n\n    bool attacking = CurrentAction == PlayerBActionType.Attack;\n    if (attacking && next == PlayerBActionType.Skill) return IsInRecovery;\n    ...\n    if (IsInRecovery) return true;\n    return GetPriority(next) > GetPriority(CurrentAction);\n}",
+        detail: "공격, 스킬, 회피, 피격, 교체가 각자 캐릭터를 움직여 행동이 충돌했습니다. 모든 행동이 실행 전에 <code>PlayerBActionOwner</code>에게 허락을 받고, <b>우선순위가 더 높은 행동만 끊을 수 있게</b> 했습니다.<br><br>공격 중에 누른 스킬은 버리지 않고 <b>1초간 기억</b>했다가 공격 마무리 동작에 들어서는 순간 시전해 콤보의 속도감을 유지합니다.<br><br>행동마다 if 검사를 두면 조합이 늘수록 빠뜨리기 쉽고, FSM은 \"마무리 동작 중엔 무엇이든 허락\" 같은 예외로 전환 정의가 불어나서, 규칙이 한 함수에 모이는 우선순위 관리자를 골랐습니다." },
+      { title: "상황별 Cinemachine 카메라", desc: "탐험 · 전투 · 보스전",
+        code: "// 더 긴박한 상황이면 바로 전환\nif (wanted > _mode) { _mode = wanted; _exitStartTime = -1f; return; }\n\n// 덜 긴박한 상황으로는 지연 시간(전투 3초, 보스전 5초)이 지나야 전환\nfloat delay = _mode == CameraMode.Boss ? _bossExitDelay : _exitDelay;\nif (now - _exitStartTime < delay) return;\n_mode = wanted;",
+        detail: "가장 가까운 적까지의 거리로 상황을 정하고 카메라 거리·시야각·구도를 바꿉니다.<br><br>· <b>탐험</b>: 기본 거리, FOV 45, 캐릭터 중심<br>· <b>전투</b> (적 15m 안): 1.15배 멀어짐, FOV 50, 화면 중심을 캐릭터와 적 사이(7:3)로<br>· <b>보스전</b> (보스 30m 안): 1.3배 멀어짐, FOV 55, 보스 쪽(6:4)으로 옮기고 보스 키의 30%만큼 시점을 높임<br><br>들어가는 거리와 나가는 거리를 다르게 두고(전투 15m / 20m), 나갈 때는 3초(보스전 5초)를 기다려 경계선 근처에서 시점이 들락날락하지 않게 했습니다." },
+      { title: "가림 검사 공간 분할", desc: "2.9ms → 0.003ms",
+        code: "// 카메라와 캐릭터 사이를 감싼 칸의 물체만 꺼냄 (10m 칸)\nfor (int x = minX; x <= maxX; x++)\nfor (int z = minZ; z <= maxZ; z++)\n{\n    if (!s_cells.TryGetValue(Key(x, z), out List<int> cell)) continue;\n    foreach (int index in cell)\n    {\n        if (s_stamp[index] == s_query) continue;   // 중복 제거\n        s_stamp[index] = s_query;\n        results.Add(index);\n    }\n}",
+        detail: "맵 바닥을 10m 칸으로 나누고 물체를 칸별로 미리 정리해 둔 뒤, 매 프레임 <b>카메라와 캐릭터 사이에 있는 칸의 물체만</b> 확인합니다. 목록은 게임 시작 때 한 번만 만듭니다. 여러 칸에 걸친 물체는 검사 번호(stamp)로 한 번만 담습니다." },
+      { title: "AI 3D 모델 + Magica Cloth 2", desc: "머리카락·옷 흔들림", media: "", scene: "e",
+        detail: "Tripo AI로 만든 모델을 Claude Code를 활용해 Unity에 적용하고, Magica Cloth 2로 머리카락과 옷이 자연스럽게 흔들리게 했습니다." }
     ],
 
     /* ---- 상세: 문제 해결 탭 ---- */
     troubles: [
       {
-        title: "늦게 들어온 플레이어에게만 보스 체력바가 가득 차 보였다",
-        before: "체력 변화를 일회성 RPC로 전송",
-        after: "Room Custom Properties에 현재 상태로 저장",
-        symptom: "전투 중 입장한 플레이어 화면에서만 보스 HP가 100%로 표시되고 패턴 페이즈도 1로 시작했습니다.",
-        cause: "HP를 RPC로 보냈습니다. RPC는 그 순간 방에 있던 사람에게만 갑니다. “이벤트”로 다뤘지만 실은 <b>“상태”</b>였습니다.",
-        tried: "<code>RpcTarget.AllBuffered</code>로 바꿨지만 버퍼에 RPC가 수백 개 쌓여 입장이 <b>4초</b> 늦어져서 되돌렸습니다.",
-        fix: "<code>BossHp</code> · <code>Phase</code>를 Room Properties에 기록하고 <code>OnRoomPropertiesUpdate</code>로 반영, 새로 들어온 사람은 <code>OnJoinedRoom</code>에서 현재 값을 읽게 했습니다.",
-        verify: "클라이언트 2개로 전투 30초·60초·90초 시점에 각각 입장해 HP·페이즈 일치를 확인했습니다.",
-        beforeMedia: "", afterMedia: "", scene: "b",
-        metrics: [ { label: "상태 불일치", from: "12건", to: "0건" }, { label: "입장 후 동기화", from: "4.1s", to: "0.2s" } ]
+        title: "건물이 빽빽한 마을에서 카메라가 캐릭터를 놓쳤다",
+        before: "가린 물체를 반투명하게 처리",
+        after: "가린 물체 바로 앞까지 카메라를 당김",
+        symptom: "맵이 건물·담장·나무가 빽빽한 마을이라 3인칭 카메라가 <b>벽에 막히거나 캐릭터가 물체에 가려지는 문제</b>가 계속 생겼습니다.",
+        cause: "맵의 모든 물체가 같은 레이어라 벽인지 소품인지 구분할 수 없었고, 맵 오브젝트의 약 37%에는 Collider도 없었습니다. Layer는 팀 전체가 쓰는 설정이라 바꿀 수 없었습니다.",
+        tried: "① 가린 물체 반투명 → 카메라가 벽·지형에 부딪혀 앞뒤로 튕김<br>② 탐험·전투·보스전 카메라 분리 → 적이 앞을 지나가면 카메라가 당겨져 구도가 무너짐<br>③ 적은 가림 판정에서 빼고 화면 중심을 적 쪽으로 → 캐릭터가 보스를 가림<br>④ 보스 키에 맞춰 시점을 높이고 투명화 판정 다듬기 → 창문·담장·나뭇잎이 깜빡이고 건물이 통째로 반투명해짐<br>⑤ 카메라 당기기 → 당기면 가림이 풀려 멀어지고, 멀어지면 또 당겨지는 반복",
+        fix: "기준을 물체의 종류가 아니라 <b>시선을 얼마나 가리는지</b>로 바꿨습니다. <code>Physics.RaycastNonAlloc</code>으로 캐릭터의 발·가슴·머리 세 지점까지 광선을 쏘고, 충돌체가 없는 물체는 Bounds로 판단합니다. 가리는 물체가 있으면 각도는 그대로 두고 그 물체 앞 0.3m까지 거리만 줄입니다.<br>반복을 막기 위해 가림 검사는 <b>당기기 전의 원래 카메라 자리</b>에서 하고, 당길 거리를 정하면 <b>도착할 때까지 다시 검사하지 않습니다.</b>",
+        result: "건물이 빽빽한 곳에서도 캐릭터가 가려지지 않고, 깜빡임이나 튕김 없이 시점이 이어집니다. 전투와 보스전에서는 캐릭터와 적이 항상 함께 화면에 담깁니다.<br><b>배운 점</b>: 연출에 필요한 Layer·Tag 규칙은 기능을 만들기 전에 팀과 먼저 합의해야 합니다.",
+        beforeMedia: "", afterMedia: "", scene: "e",
+        metrics: []
       },
       {
-        title: "몬스터 500마리 구간에서 12fps까지 떨어졌다",
-        before: "모든 몬스터끼리 매 프레임 거리 검사",
-        after: "격자 공간 분할 + 오브젝트 풀링",
-        symptom: "웨이브 후반 몬스터가 500마리를 넘으면 빌드 기준 12fps까지 떨어졌습니다.",
-        cause: "Profiler에서 몬스터 간 거리 검사(N²)가 프레임의 70%를 차지했고, 생성·파괴로 GC 스파이크도 있었습니다.",
-        tried: "검사 주기를 3프레임에 한 번으로 줄였지만 몬스터가 겹쳐 보이는 문제가 생겨 되돌렸습니다.",
-        fix: "맵을 4m 격자로 나눠 인접 칸만 검사하고, 몬스터·투사체를 풀링했습니다.",
-        verify: "같은 시드의 웨이브를 Windows 빌드에서 3회 반복 측정한 평균입니다.",
-        beforeMedia: "", afterMedia: "", scene: "d",
-        metrics: [ { label: "평균 프레임", from: "12fps", to: "60fps" }, { label: "GC 스파이크", from: "초당 3회", to: "0회" } ]
+        title: "카메라 가림 검사 때문에 3초마다 화면이 34ms씩 멈췄다",
+        before: "맵 물체 약 2.4만 개를 매 프레임 전부 확인",
+        after: "10m 칸으로 나눠 사이에 있는 칸만 확인",
+        symptom: "가림 검사를 넣은 뒤 매 프레임이 무거워지고, <b>3초마다 화면이 멈추는</b> 문제가 생겼습니다.",
+        cause: "Profiler로 보니 가린 물체를 찾으려고 <b>맵의 물체 약 2.4만 개를 매 프레임 전부</b> 확인해 2.9ms가 걸렸고, 물체 목록을 <b>3초마다 처음부터 다시 만들어</b> 그때마다 34ms씩 멈췄습니다.",
+        tried: "물리 충돌 검사(Raycast)만으로는 찾을 수 없었습니다. 창문·나뭇잎처럼 충돌체가 없는 물체가 맵의 약 37%였기 때문입니다. 그래서 물체 목록은 그대로 쓰되 확인하는 범위를 줄이기로 했습니다.",
+        fix: "맵 바닥을 10m 칸으로 나눠 물체를 칸별로 정리하고, 매 프레임 카메라와 캐릭터 사이 칸의 물체만 확인합니다. 목록은 게임 시작 때 한 번만 만듭니다.",
+        beforeMedia: "", afterMedia: "", scene: "c",
+        metrics: [
+          { label: "매 프레임 확인 비용", from: "2.9ms", to: "0.003ms" },
+          { label: "확인하는 물체 수", from: "약 2.4만 개", to: "수십~수백 개" },
+          { label: "화면 멈춤", from: "3초마다 34ms", to: "없음" }
+        ]
+      },
+      {
+        title: "공격과 피격·회피가 동시에 실행돼 동작이 겹쳤다",
+        before: "각 행동이 캐릭터를 직접 움직임",
+        after: "행동 관리자가 우선순위로 하나만 허락",
+        symptom: "공격, 스킬, 회피, 피격, 교체가 각자 캐릭터를 움직여서, 공격과 피격이 동시에 실행되는 등 행동이 충돌했습니다.",
+        cause: "행동끼리 실행 순서나 끊을 수 있는지에 대한 규칙이 한곳에 없었습니다.",
+        fix: "모든 행동은 실행 전에 <code>PlayerBActionOwner</code>에게 사용권을 요청하고, 우선순위(교체 4 > 피격 3 > 회피 2 > 공격·스킬 1)가 더 높은 행동만 끊을 수 있게 했습니다. 끊긴 행동은 알림을 받아 스스로 정리합니다. 공격 중 누른 스킬은 1초간 기억했다가 마무리 동작에서 시전합니다.",
+        result: "행동이 겹치는 문제가 사라졌고, 공격 → 스킬 → 회피로 이어지는 콤보가 가능해졌습니다. 이후 기능을 추가할 때는 행동 파일은 건드리지 않고 허락 규칙에만 몇 줄씩 추가했습니다.",
+        beforeMedia: "", afterMedia: "", scene: "b",
+        metrics: []
       }
     ]
   },
 
   {
-    id: "project-b",
+    id: "recoil-rush",
     featured: true,
-    title: "프로젝트 B",
-    subtitle: "2D 로그라이크 디펜스",
-    showcaseLine: "웨이브마다 덱을 바꾸는 로그라이크 디펜스",
-    status: "개발 중",
+    title: "Recoil-Rush",
+    subtitle: "반동으로만 움직이는 2D 액션 플랫포머",
+    showcaseLine: "총의 반동으로만 이동해 보스까지 가는 2D 액션",
+    status: "팀 프로젝트",
     released: false,
-    team: "solo",
-    period: "2026.09 – 진행 중",
-    members: "1인 개발",
-    myRole: "기획 / 클라이언트 / 툴",
-    video: "", thumb: "", scene: "b",
-    summary: "웨이브마다 덱을 바꾸는 <b>로그라이크 디펜스</b>. 데이터 주도 설계와 에디터 툴로 콘텐츠 추가 비용을 줄였습니다.",
+    team: "team",
+    period: "2026.09.17 – 2026.10.15 (약 4주)",
+    members: "4인 개발",
+    myRole: "적 몬스터 · 보스 몬스터",
+    video: "https://youtu.be/AwU4q6FPzss",
+    thumb: "",
+    scene: "d",
+    gallery: [],
+    summary: "총을 쏠 때의 <b>반동으로만 이동</b>하는 2D 액션 플랫포머. 적 3종과 3페이즈 보스의 패턴·AI·데이터 구조를 맡았습니다.",
     highlights: [
-      "스테이지 데이터 추가 시간 <b>30분 → 5분</b> (커스텀 인스펙터)",
-      "EditMode 테스트 <b>320개</b>로 밸런스 회귀 검증"
+      "공격 <b>6종</b>으로 <b>3페이즈 · 43개 명령</b>의 보스 패턴 조립 (커맨드 패턴)",
+      "부활 시 보스 초기화 오류가 <b>적 초기화까지 막던 버그</b> 수정 (옵저버 패턴)",
+      "적 3종 + 보스 스탯을 ScriptableObject <b>4개</b>로 분리, 코드 수정 없이 밸런스 조정"
     ],
-    tech: ["Unity 6", "Addressables", "C#"],
-    links: { github: "https://github.com/yourname/project-b", video: "", store: "" },
-    overview: "혼자 기획부터 구현까지 진행 중인 2D 디펜스입니다. 콘텐츠를 빠르게 늘릴 수 있는 구조를 만드는 데 집중했습니다.",
-    myWork: ["스테이지·카드 데이터 구조 설계", "커스텀 인스펙터", "EditMode 테스트"],
-    results: [ { value: "5분", label: "스테이지 1개 추가" }, { value: "320개", label: "자동 테스트" } ],
+    tech: ["Unity 6", "C#", "Command 패턴", "Observer 패턴", "ScriptableObject"],
+    links: { github: "", video: "https://youtu.be/AwU4q6FPzss", store: "" },
+
+    overview: "총을 쏠 때의 반동으로만 이동하며 함정을 넘고 적을 처치해 마지막 보스까지 진행하는 2D 액션 플랫포머입니다. 저는 적 몬스터와 보스 몬스터를 맡았습니다.",
+    myWork: [
+      "커맨드 패턴 기반 보스 패턴 시스템과 페이즈별 패턴 조립",
+      "옵저버 패턴을 이용한 플레이어 부활 시 적·보스 초기화",
+      "ScriptableObject를 이용한 적·보스 스탯 데이터 분리",
+      "드론 적의 사격 각도 계산과 시야 확인",
+      "생성형 AI 스프라이트를 활용한 적·보스 애니메이션과 이펙트 제작"
+    ],
+    results: [
+      { value: "43개", label: "보스 패턴 명령 (공격 6종 · 3페이즈)" },
+      { value: "4개", label: "스탯 데이터 에셋 (적 3종 + 보스)" },
+      { value: "0줄", label: "패턴 추가·순서 변경 시 보스 실행 코드 수정" }
+    ],
+
     features: [
-      { title: "카드 데이터 구조", desc: "ScriptableObject 기반", media: "", scene: "b", detail: "카드 효과를 조합 가능한 모듈로 나눴습니다." },
-      { title: "스테이지 에디터", desc: "30분 → 5분", media: "", scene: "e", detail: "웨이브 구성을 인스펙터에서 끌어다 놓아 만듭니다." }
+      { title: "커맨드 패턴 보스 패턴", desc: "공격 6종 · 3페이즈 · 43개 명령",
+        code: "public interface IBossCommand\n{\n    IEnumerator Execute(BossController boss);\n}\n\n// 페이즈 = 명령을 순서대로 적은 목록\nnew Cmd_Wait(2.0f),\nnew Cmd_ForwardDash(stat.DashSpeed, stat.DashDuration,\n                    stat.DashChargeTime * 0.8f, ...),",
+        detail: "보스의 공격(돌진, 사격, 레이저 등)을 하나씩 <b>독립된 명령 객체</b>로 만들고, 페이즈마다 명령을 순서대로 적은 목록으로 패턴을 구성했습니다. 보스는 목록에서 명령을 하나 꺼내 끝날 때까지 실행한 뒤 다음 명령을 꺼낼 뿐, 그게 돌진인지 레이저인지 모릅니다.<br><br>공격에 필요한 수치는 명령을 만들 때 함께 넣어서, 새 클래스 없이 수치만 바꿔(차징 시간 0.8배·0.5배, 속도 1.2배) 페이즈가 올라갈수록 보스가 빨라지게 했습니다.<br><br>FSM은 순서 하나를 바꿔도 여러 상태를 고쳐야 해서 커맨드 패턴을 골랐습니다. 페이즈 목록을 별도 파일로 빼고 사용 가이드를 달아 팀원도 목록만 고쳐 구성을 조정할 수 있었습니다." },
+      { title: "부활 시 적·보스 초기화", desc: "옵저버 패턴",
+        code: "// 부활 기능(팀원 코드)은 이벤트만 발생\nOnRespawnEvent?.Invoke();\n\n// 적·보스는 구독해 두고 스스로 초기화\nRespawnManager.Instance.OnRespawnEvent += ResetEnemy;\nRespawnManager.Instance.OnRespawnEvent += ResetBossRoom;",
+        detail: "부활 기능은 팀원이, 되돌려야 할 적·보스는 제가 만들었습니다. 부활 기능이 적·보스를 직접 찾으면 적이 바뀔 때마다 팀원의 코드도 고쳐야 해서, 부활 이벤트를 구독한 쪽이 <b>스스로 처음 모습으로 돌아가게</b> 했습니다.<br><br>적은 맵에 남은 것을 오브젝트 풀에 돌려놓고 다시 꺼낼 때 체력·상태·속도를 초기화하고, 보스는 위치·체력·페이즈·이펙트를 되돌립니다." },
+      { title: "ScriptableObject 스탯 분리", desc: "공통 + 전용 스탯 상속",
+        code: "public class EnemyStatDataSO : ScriptableObject\n{\n    [Header(\"공통 스탯\")]\n    public int MaxHp = 1;\n    public float Speed = 1f;\n    public float AttackRange = 3f;\n}\n\n[CreateAssetMenu(menuName = \"Enemy/Stat/Drone\")]\npublic class DroneStatDataSO : EnemyStatDataSO\n{\n    [Tooltip(\"드론이 아래로 쏠 수 있는 최대 각도입니다.\")]\n    public float MinAttackAngle = -60f;\n}",
+        detail: "적 3종(소총수, 기관총 사수, 드론)과 보스의 체력·속도·사거리를 ScriptableObject 에셋으로 분리했습니다. 공통 스탯은 부모 <code>EnemyStatDataSO</code>에, 전용 스탯은 상속한 자식에 둡니다. 같은 종류의 적은 에셋 하나를 공유해 값 하나만 바꾸면 전체에 반영됩니다.<br><br>모든 항목에 <code>[Header]</code>, <code>[Tooltip]</code>을 달아 팀원도 인스펙터에서 바로 조정할 수 있게 했습니다." },
+      { title: "드론 사격 각도 계산", desc: "각도 확보 후 사격 · 벽 너머 금지",
+        code: "// 높이 차 / tan(아래로 쏠 수 있는 최대 각도) = 필요한 최소 수평 거리\nfloat angleRad = Mathf.Abs(_droneStatDataSo.MinAttackAngle) * Mathf.Deg2Rad;\nrequiredXMove = Mathf.Abs(distanceY) / Mathf.Tan(angleRad);\n\n// 너무 가까우면 물러나고, 아니면 플레이어 X좌표를 추적\nif (currentDistanceX < requiredXMove)\n    return playerTransform.position.x + requiredXMove * directionSign;",
+        detail: "드론은 아래 60° ~ 위 15° 안에서만 쏠 수 있어서, 플레이어가 바로 아래로 들어오면 쏠 수 없었습니다. 높이 차이로 그 각도를 만들기 위한 <b>최소 수평 거리</b>를 구해 그만큼 물러나게 하고, 쏘기 전에 Raycast로 장애물을 확인해 벽 너머로는 쏘지 않게 했습니다." },
+      { title: "AI 스프라이트 애니메이션 · 이펙트", desc: "보스 패턴 · 공격 · 피격 · 사망", media: "", scene: "d",
+        detail: "팀원이 생성형 AI로 만든 스프라이트 시트로 보스 패턴, 공격, 피격, 사망 애니메이션을 만들었습니다. 부족한 동작은 프레임 재사용, 위치·크기 조정, 스쿼시 연출로 보완했습니다. 총구 화염, 폭발, 레이저, 잔상 이펙트는 ChatGPT로 스프라이트를 생성해 Unity 애니메이션으로 만들었습니다.<br><br><b>한계와 다음</b>: 모델과 이펙트를 따로 생성해 그림체가 맞지 않았습니다. 다음에는 통일된 스타일의 에셋을 기준으로 삼고 부족한 부분만 AI로 보충하려 합니다." }
     ],
+
     troubles: [
       {
-        title: "카드를 바꿨더니 이전 스테이지 밸런스가 조용히 깨졌다",
-        before: "수동 플레이로만 확인", after: "EditMode 테스트로 자동 검증",
-        symptom: "카드 수치를 바꾼 뒤 3스테이지가 클리어 불가능해졌는데 일주일 뒤에야 발견했습니다.",
-        cause: "밸런스 확인을 사람이 직접 플레이해서만 했습니다.",
-        tried: "체크리스트를 만들었지만 매번 빠뜨렸습니다.",
-        fix: "스테이지별 기대 DPS 범위를 테스트로 작성해 커밋 전에 돌리도록 했습니다.",
-        verify: "의도적으로 수치를 깨뜨려 테스트가 실패하는지 확인했습니다.",
-        beforeMedia: "", afterMedia: "", scene: "e",
-        metrics: [ { label: "회귀 발견까지", from: "7일", to: "커밋 전" } ]
+        title: "보스방 도착 전에 죽으면, 부활해도 적이 되살아나지 않았다",
+        before: "등장 전(꺼진) 보스까지 초기화 → 오류",
+        after: "등장 전 보스는 초기화를 건너뜀",
+        symptom: "보스방에 들어가기 전에 죽고 부활하면, 처치했던 적들이 다시 나타나지 않았습니다.",
+        cause: "보스는 보스방에 들어가기 전까지 꺼져 있어 <code>Awake</code>가 실행되지 않았고, Rigidbody·Animator 참조가 비어 있었습니다. 보스방은 부활 이벤트를 받으면 보스 등장 여부와 상관없이 초기화를 호출해 <b>NullReferenceException</b>이 났습니다. C# 이벤트는 등록된 메서드를 차례로 호출하기 때문에, 이 오류로 <b>뒤에 있던 적 초기화까지 실행되지 않았습니다.</b>",
+        fix: "<code>ResetBoss</code>에서 보스가 아직 등장 전이라 참조가 비어 있으면 오류 없이 건너뛰게 했습니다. 아직 켜진 적 없는 Animator는 재생하지 않습니다.",
+        result: "부활하면 적은 같은 자리에 다시 나타나고, 보스는 1페이즈부터 다시 시작합니다.<br><b>배운 점</b>: 한 이벤트에 여러 기능이 연결돼 있으면 한 곳의 오류가 다른 기능까지 멈출 수 있습니다. 이벤트를 받는 쪽은 준비가 안 된 상태에서도 안전하게 동작해야 합니다.",
+        beforeMedia: "", afterMedia: "", scene: "d",
+        metrics: []
       }
     ]
   },
 
+  /* ---- 아래는 목록 카드만 (detail: false) ---- */
   {
-    id: "project-c",
-    featured: false,
-    title: "프로젝트 C",
-    subtitle: "VR 리듬 액션 (팀 프로젝트)",
-    showcaseLine: "",
-    status: "완성",
-    released: true,
-    team: "team",
-    period: "2025.10 – 2025.12",
-    members: "6인 팀",
-    myRole: "입력 판정 / 노트 동기화",
+    id: "witch-hunter", detail: false,
+    title: "Witch Hunter",
+    subtitle: "LLM을 적용한 AI 상호작용 게임",
+    status: "팀 프로젝트", released: false, team: "team",
+    period: "2025.03.21 – 2025.06.13 (약 12주)",
+    members: "4인 개발",
+    myRole: "LLM 연구 · AI 폴리싱 · DB",
     video: "", thumb: "", scene: "c",
-    summary: "음악에 맞춰 날아오는 노트를 베는 <b>VR 리듬 액션</b>. 입력 판정과 오디오 동기화를 담당했습니다.",
-    highlights: [ "판정 오차 <b>±40ms → ±12ms</b> (DSP 시간 기준 동기화)" ],
-    tech: ["Unity", "XR Interaction Toolkit", "C#"],
-    links: { github: "", video: "", store: "" },
-    overview: "팀 프로젝트로 완성한 VR 리듬 게임입니다.",
-    myWork: ["노트 스폰·판정", "오디오 동기화"],
-    results: [ { value: "±12ms", label: "판정 오차" } ],
-    features: [
-      { title: "DSP 시간 기반 노트 스폰", desc: "프레임과 무관한 동기화", media: "", scene: "c", detail: "AudioSettings.dspTime 기준으로 노트 시간을 계산합니다." }
-    ],
-    troubles: []
+    summary: "인게임에 AI를 적용해 <b>AI와 직접 상호작용할 수 있는 게임</b>을 만들었습니다. LLM을 게임 안에 적용하는 방안을 연구·설계하고 실제로 적용했습니다.",
+    highlights: [],
+    tech: ["Unity", "C#", "LLM"],
+    links: {}
+  },
+  {
+    id: "frash", detail: false,
+    title: "Frash",
+    subtitle: "딥러닝 이미지 생성 앱",
+    status: "팀 프로젝트", released: false, team: "team",
+    period: "2026.11.04 – 2026.12.01 (약 4주)",
+    members: "4인 개발",
+    myRole: "딥러닝 설계 · 강화학습",
+    video: "", thumb: "", scene: "b",
+    summary: "Stable Diffusion · BLIP · CLIP을 활용한 <b>이미지 생성 앱</b>입니다. 딥러닝 설계와 강화학습을 맡았습니다.",
+    highlights: [],
+    tech: ["Python", "Stable Diffusion", "BLIP", "CLIP", "강화학습"],
+    links: {}
+  },
+  {
+    id: "shooter-2d", detail: false,
+    title: "2D 종스크롤 슈팅",
+    subtitle: "디자인 패턴 적용 연습",
+    status: "", released: false,
+    period: "", members: "", myRole: "",
+    video: "", thumb: "", scene: "a",
+    summary: "2D 종스크롤 슈팅 게임을 만들며 <b>구조를 설계하는 능력</b>을 기르고, 디자인 패턴을 인게임에 적용하는 실습을 했습니다.",
+    highlights: [],
+    tech: ["Unity", "C#", "2D"],
+    links: {}
+  },
+  {
+    id: "fart-car", detail: false,
+    title: "방구차",
+    subtitle: "고전 아케이드 모작 (게임잼)",
+    status: "게임잼", released: false, team: "solo",
+    period: "2026.09.16 – 2026.09.18 (약 2일)",
+    members: "1인 개발",
+    myRole: "",
+    video: "", thumb: "", scene: "d",
+    summary: "고전 아케이드 게임을 <b>2일 동안 혼자</b> 모작한 게임잼 작품입니다.",
+    highlights: [],
+    tech: ["Unity 6", "C#", "2D"],
+    links: {}
   }
 ];
