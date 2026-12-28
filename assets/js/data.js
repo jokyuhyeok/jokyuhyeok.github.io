@@ -235,6 +235,127 @@ const PROJECTS = [
     ]
   },
 
+  {
+    id: "kingdom",
+    featured: true,
+    title: "자라나라 왕국왕국",
+    subtitle: "2D 방치형 성장 게임 (WebGL)",
+    showcaseLine: "서버까지 혼자 3일 만에 만든 인크리멘탈 게임",
+    status: "게임잼",
+    released: false,
+    team: "solo",
+    period: "2026.12.22 – 2026.12.24 (3일)",
+    members: "1인 개발",
+    myRole: "기획 · 클라이언트 · 서버",
+    video: "assets/media/kingdom/play.mp4",
+    thumb: "",
+    scene: "a",
+    gallery: ["assets/media/kingdom/shot1.jpg", "assets/media/kingdom/shot2.jpg", "assets/media/kingdom/shot3.jpg"],
+    summary: "고기·나무·금을 모아 왕국을 키우는 <b>인크리멘탈 게임</b>. 게임 규칙은 단순하게 두고 <b>서버 연동과 네트워크 예외 처리</b>를 제대로 만드는 것을 목표로 했습니다.",
+    highlights: [
+      "저장과 구매를 <b>한 트랜잭션</b>으로 묶어 재화 손실 방지 (Supabase RPC)",
+      "토큰 갱신 · 자동 재시도 · 요청 ID로 <b>끊김과 중복 요청</b> 처리",
+      "전투 코드의 프레임당 메모리 할당 <b>140 B → 9.6 B</b> (Profiler)"
+    ],
+    tech: ["Unity 6", "C#", "URP 2D", "Awaitable", "Supabase", "PostgreSQL", "Claude Code"],
+    links: { play: "https://jokyuhyeok.itch.io/five-towers", github: "https://github.com/jokyuhyeok/five-towers", video: "", store: "" },
+
+    overview: "고기, 나무, 금을 모아 일꾼, 병사, 건물을 키우는 왕국 성장 게임입니다. 건물 4채가 함께 자라면 왕국의 색이 바뀌며 승급하고, 최종 보스를 쓰러뜨리면 클리어합니다.",
+    myWork: [
+      "Supabase 서버 함수(RPC)와 접근 권한(RLS) 설계",
+      "요청 큐 · 토큰 갱신 · 재시도로 통신 오류 처리",
+      "인터페이스와 이벤트로 서버 · 전투 · 연출 분리",
+      "Profiler 분석으로 전투 중 메모리 할당 최적화",
+      "Claude Code와 기획 · 구현 · 검증하는 작업 흐름 구성"
+    ],
+
+    features: [
+      { title: "Supabase RPC와 RLS", desc: "구매는 서버가 계산 · 직접 수정은 403",
+        media: "assets/media/kingdom/rpc-rls.mp4", scene: "a",
+        detail: "건물을 사면 서버 함수(<b>RPC</b>)가 비용을 계산하고, 재화를 확인한 뒤, 비용 차감과 레벨업을 한 트랜잭션으로 저장합니다.<br><br>플레이어 데이터에는 접근 권한(<b>RLS</b>)을 설정해 자기 데이터만 읽을 수 있고, 재화를 직접 고치는 요청은 403으로 거절됩니다.<br><br>방치 보상은 기기 시계가 아니라 서버에 기록된 <b>마지막 저장 시각과 현재 서버 시각의 차이</b>로 계산해, 시계를 앞당겨도 더 받을 수 없습니다. 최대 8시간까지 쌓입니다." },
+      { title: "멈추지 않는 비동기 통신", desc: "Awaitable · 요청 큐 · 타임아웃",
+        media: "assets/media/kingdom/async.mp4", scene: "a",
+        detail: "10초마다 진행 상황을 저장하는데, 응답을 기다리느라 게임이 멈추면 저장할 때마다 화면이 끊깁니다. <b>UnityWebRequest와 Awaitable</b>로 비동기 통신을 구현해, 기다리는 동안에도 채굴과 전투가 계속됩니다.<br><br>요청은 <b>요청 큐</b>에 넣어 하나씩 보내고, 10초 안에 응답이 없으면 타임아웃으로 처리합니다. 구매는 저장과 달리 응답이 올 때까지 입력을 막아 두 번 눌러도 한 번만 구매됩니다.<br><br>영상의 왼쪽은 비교를 위한 설명용 예시입니다." },
+      { title: "토큰 갱신과 자동 재시도", desc: "401 갱신 · 1초, 2초 재시도 · 요청 ID",
+        media: "assets/media/kingdom/token-refresh.mp4", scene: "a",
+        detail: "오래 플레이하면 로그인 토큰이 만료돼 저장이 401로 거절됩니다. 로그인 화면으로 보내지 않고 <b>새 토큰을 받아 실패한 요청을 자동으로 다시 보냅니다.</b><br><br>인터넷이 끊기면 1초, 2초 간격으로 재시도합니다. 서버가 구매를 처리한 뒤 응답만 끊겼을 때 두 번 결제되지 않도록, 요청마다 <b>고유 ID</b>를 붙이고 이미 처리한 ID면 처음 결과를 돌려줍니다." },
+      { title: "서버를 바꿔 끼우는 구조", desc: "인터페이스 + 의존성 주입",
+        media: "assets/media/kingdom/di-server.mp4", scene: "a",
+        detail: "서버 통신을 <b>인터페이스</b>로 분리하고, 쓸 서버는 게임을 시작할 때 넣어 줍니다(<b>의존성 주입</b>). 게임 코드는 어떤 서버인지 모르기 때문에 설정 하나로 실제 서버와 가짜 서버를 바꿀 수 있습니다.<br><br>덕분에 끊김과 느린 응답 등 <b>7가지 상황</b>을 가짜 서버로 시험했습니다." },
+      { title: "전투와 연출 분리", desc: "옵저버 패턴 (C# event)",
+        media: "assets/media/kingdom/observer.mp4", scene: "a",
+        detail: "보스가 나오면 리본이 뜨고, 화면이 흔들리고, 음악이 바뀝니다. 전투 코드는 보스가 나왔다는 <b>알림만</b> 보내고, 화면 코드가 알림을 받아 연출을 시작합니다.<br><br>연출을 추가하거나 바꿔도 전투 코드는 고치지 않습니다." },
+      { title: "실제 병사와 그리는 병사 분리", desc: "화면에는 최대 15명",
+        media: "assets/media/kingdom/crowd.mp4", scene: "a",
+        detail: "병사는 계속 늘어나는데 모두 그리면 화면이 복잡해지고 웹 브라우저가 처리할 일도 많아집니다. 그래서 실제 병사 수와 그리는 수를 나눠 화면에는 <b>최대 15명</b>만 그립니다.<br><br>그리지 않은 병사의 공격력과 체력은 그려진 병사에게 같은 배율로 나눠, 전체 힘은 그대로 유지됩니다." },
+      { title: "빌드 없이 밸런스 수정", desc: "데이터 기반 설계 · Supabase MCP",
+        media: "assets/media/kingdom/balance.png", scene: "a",
+        detail: "게임 수치를 코드에서 분리해 <b>Supabase</b>에 저장하고, 접속할 때 받아 오게 했습니다. 받은 값은 Dictionary에 담아 이름으로 바로 찾습니다.<br><br>AI와 서버를 <b>MCP</b>로 연결해, 수치를 고치면 약 6.5분 걸리는 빌드 없이 다음 접속부터 적용됩니다." },
+      { title: "AI 하네스 엔지니어링", desc: "기획 → 구현 → 검증, 결정은 직접",
+        media: "assets/media/kingdom/ai-flow.png", scene: "a",
+        detail: "Claude Code에게 코드만 맡기지 않고 <b>기획, 구현, 검증 순서로 작업하는 흐름</b>을 만들었습니다. 단계마다 AI가 할 일을 정해 두고 마지막 결정은 모두 제가 했습니다.<br><br>AI가 문제를 찾으면 바로 고치지 않고 멈춰서 선택지를 보고하게 했고, 규칙은 파일로 고정하고 커밋할 때 Git 훅이 자동으로 검사합니다." }
+    ],
+
+    troubles: [
+      {
+        title: "건물을 사면 방금 모은 재화가 사라질 수 있었다",
+        before: "구매 요청만 보냄",
+        after: "지금 가진 재화도 함께 보내 한 번에 처리",
+        symptom: "건물을 살 때 <b>아직 저장되지 않은 재화가 사라질 수 있는 문제</b>를 설계 단계에서 발견했습니다.",
+        cause: "재화는 10초마다 저장하기 때문에 그 사이에 모은 양은 서버가 모릅니다. 이때 구매하면 서버의 옛 값이 화면에 덮입니다.",
+        fix: "구매할 때 지금 가진 재화도 함께 보내고, 서버에서 저장과 구매를 하나의 <b>트랜잭션</b>으로 묶었습니다. 서버는 벌 수 있는 양인지 먼저 검사하고, 중간에 실패하면 모두 취소합니다.",
+        result: "방금 모은 재화까지 지키면서 건물을 살 수 있습니다.",
+        media: "assets/media/kingdom/transaction.mp4", scene: "a",
+        metrics: []
+      },
+      {
+        title: "혼자 하는데 “다른 곳에서 접속했어요” 오류가 날 수 있었다",
+        before: "누르자마자 구매 요청을 만듦",
+        after: "저장이 끝난 뒤 새 번호로 만듦",
+        symptom: "자동 저장과 구매가 겹치면, 혼자 플레이하는데도 다른 기기에서 접속했다는 오류가 날 수 있었습니다.",
+        cause: "서버는 저장할 때마다 <b>저장 번호</b>를 올리고, 번호가 다르면 다른 기기로 봅니다. 저장이 끝나기 전에 만든 구매 요청에는 옛 번호가 들어갔습니다.",
+        tried: "① 요청 큐가 보내기 직전에 본문을 만들기 → 이미 검증한 큐 구조를 바꿔야 함<br>② 오류가 오면 조용히 다시 불러오기 → 진짜 다중 접속과 구분할 수 없음",
+        fix: "저장과 구매를 <code>PlayerSync</code> 한 창구로 모아, <b>앞의 요청이 끝난 뒤 최신 번호로</b> 다음 요청을 만들게 했습니다.",
+        result: "저장과 구매가 겹쳐도 오류 없이 순서대로 처리됩니다.",
+        media: "assets/media/kingdom/version.mp4", scene: "a",
+        metrics: []
+      },
+      {
+        title: "오브젝트 풀을 썼는데도 피해 숫자가 메모리를 계속 썼다",
+        before: "숫자를 껐다 켜며 재사용",
+        after: "켜 둔 채 보이지 않게만 바꿈",
+        symptom: "피해 숫자를 풀에서 꺼내 다시 쓰는데도, 숫자가 뜰 때마다 메모리를 새로 썼습니다.",
+        cause: "<code>SetActive(true)</code>를 할 때마다 TextMeshPro가 <b>글자 준비 작업을 처음부터 반복</b>하고 있었습니다.",
+        fix: "숫자를 끄지 않고 글자를 비운 뒤 <code>MeshRenderer</code>만 꺼서 숨겼습니다.",
+        result: "전투 12초 동안 144번 반복되던 준비 작업이 없어졌습니다.<br><b>배운 점</b>: 풀링해도 <code>SetActive</code>는 공짜가 아닙니다.",
+        media: "assets/media/kingdom/pool.png", scene: "a",
+        metrics: [{ label: "글자 준비 작업 (전투 12초)", from: "144번", to: "0번" }]
+      },
+      {
+        title: "전투 중에 쓰고 버리는 메모리가 매 프레임 쌓였다",
+        before: "foreach가 매번 임시 객체 생성",
+        after: "for문으로 바꿔 임시 객체 제거",
+        symptom: "쓰고 버린 메모리가 쌓이면 유니티가 이를 치우느라(GC) 게임이 잠깐 멈출 수 있습니다.",
+        cause: "Profiler로 측정해 보니 왕국 등급을 찾는 코드가 실행될 때마다 40 B를 만들고 있었습니다. <code>IReadOnlyList</code>에 <code>foreach</code>를 쓰면 열거자가 박싱되기 때문입니다.",
+        fix: "인덱스 <code>for</code>문으로 바꿔 임시 객체가 생기지 않게 했습니다.",
+        result: "전투 코드의 메모리 할당이 크게 줄었습니다. 유니티 에디터에서 잰 값이며, 게임 속도(FPS)는 고치기 전과 비슷했습니다.",
+        media: "assets/media/kingdom/gc.png", scene: "a",
+        metrics: [{ label: "전투 코드 프레임당 할당 (평균)", from: "140 B", to: "9.6 B" }]
+      },
+      {
+        title: "지운 계정으로 자동 로그인하면 오류 팝업이 떴다",
+        before: "기기에 남은 토큰을 그대로 사용",
+        after: "로그인할 때 늘 새 토큰을 받음",
+        symptom: "계정을 지운 뒤 게임을 다시 켜면, 로그인 창 대신 “서버에서 데이터를 받지 못했어요” 팝업이 떴습니다.",
+        cause: "접근 토큰(JWT)은 서명과 만료 시각만 확인하기 때문에 <b>계정이 지워져도 만료 전까지 통과</b>합니다. 그래서 데이터 조회가 빈 목록으로 돌아왔고, 게임은 이를 받기 실패로 봤습니다.",
+        fix: "로그인 화면의 자동 로그인은 늘 갱신 토큰으로 새 토큰을 받게 했습니다. 갱신 토큰은 서버 DB에 있는 값이라, 갱신이 성공하면 계정이 있다는 확인이 됩니다.",
+        verify: "같은 토큰으로 고치기 전과 후를 재현해, 팝업 없이 로그인 창으로 가는 것을 확인했습니다.",
+        result: "<b>배운 점</b>: 토큰이 유효하다는 것이 계정이 있다는 뜻은 아닙니다.",
+        metrics: []
+      }
+    ]
+  },
+
   /* ---- 아래는 목록 카드만 (detail: false) ---- */
   {
     id: "witch-hunter", detail: false,

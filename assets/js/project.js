@@ -78,6 +78,7 @@ function troublePane() {
           ${c.verify ? `<dt>검 증</dt><dd>${c.verify}</dd>` : ""}
           ${c.result ? `<dt>결 과</dt><dd>${c.result}</dd>` : ""}
         </dl>
+        ${c.media ? `<div class="figure">${mediaHTML(c.media, c.scene, { autoplay: true })}</div>` : ""}
         ${(c.beforeMedia || c.afterMedia) ? `<div class="compare">
           <div class="cm"><span class="tagx bad">수정 전</span>${mediaHTML(c.beforeMedia, c.scene, { autoplay: true, label: "수정 전 영상 자리" })}</div>
           <div class="cm"><span class="tagx good">수정 후</span>${mediaHTML(c.afterMedia, c.scene, { autoplay: true, label: "수정 후 영상 자리" })}</div>
@@ -97,6 +98,7 @@ $("#detail").innerHTML = `
     <div class="dMeta">
       ${[P.period, P.members, P.myRole].filter(Boolean).map(x => `<span class="chip">${esc(x)}</span>`).join("")}
       ${P.status ? `<span class="chip ${P.released ? "ship" : ""}">${esc(P.status)}</span>` : ""}
+      ${[[(P.links || {}).play, "웹에서 플레이 ↗"], [(P.links || {}).github, "GitHub ↗"]].filter(x => x[0]).map(([u, t]) => `<a class="chip golink" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`).join("")}
     </div>
     <div class="stabs" role="tablist">${TABS.map(t => `<button role="tab" data-tab="${t.key}">${t.label}</button>`).join("")}</div>
     <section class="pane" id="pane-summary">${summaryPane()}</section>

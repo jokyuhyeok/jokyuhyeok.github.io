@@ -111,7 +111,7 @@ $("#strengths").innerHTML = (P.strengths || []).map(s => `<div class="str"><h4>$
         <p class="sum">${p.summary}</p>
         <ul class="hl">${(p.highlights || []).map(h => `<li>${h}</li>`).join("")}</ul>
         <div>${(p.tech || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join("")}</div>
-        <div class="links">${link(l.github, "GitHub ↗")}${link(l.video, "플레이 영상 ▶")}${link(l.store, "스토어 ↗")}${has ? `<a class="more" href="${projUrl(p)}">상세 보기 →</a>` : ""}</div>
+        <div class="links">${link(l.play, "웹에서 플레이 ↗")}${link(l.github, "GitHub ↗")}${link(l.video, "플레이 영상 ▶")}${link(l.store, "스토어 ↗")}${has ? `<a class="more" href="${projUrl(p)}">상세 보기 →</a>` : ""}</div>
       </div>
     </article>`;
   };

@@ -354,3 +354,12 @@ html[data-theme="light"] .tl li::before{background:#fff}
 .feat .go{margin-top:auto;font-size:14px;font-weight:800;color:var(--ink)}
 @media (max-width:720px){.grid{grid-template-columns:1fr}}
 .screen .ytgo{position:absolute;right:14px;bottom:14px;z-index:2;background:rgba(18,21,29,.85);color:#fff;border-radius:8px;padding:7px 12px;font-size:12.5px;font-weight:700}
+
+/* 설명 그림(다이어그램)은 잘리지 않게 전체를 보여 줌 */
+.figure{margin-top:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-width:760px}
+.figure .media{background:#fff}.figure .media img,.figure .media video{display:block;height:auto;object-fit:contain}
+.feat .fm .media,.modal .mm .media{background:#fff}
+.feat .fm .media img,.feat .fm .media video,.modal .mm .media img,.modal .mm .media video{object-fit:contain}
+.dMeta .golink{font-weight:800;color:var(--ink);text-decoration:none}.dMeta .golink:hover{border-color:var(--c2)}/* 그림 카드의 재생 표시는 오른쪽 위에 작게 */
+.feat .fm .play{inset:10px 10px auto auto;margin:0;transform:none;display:flex;align-items:center;justify-content:center}
+.feat .fm .play::after{position:static;transform:none;margin:0 0 0 2px;border-width:6px 0 6px 10px}
