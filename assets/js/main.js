@@ -145,7 +145,10 @@ function applyTint() {
         <div class="live"></div>
         <button class="snd" aria-label="소리 켜기" hidden>${icon("mute")}</button>
       </div>` : `<div class="mov none" aria-hidden="true">${esc(p.title)}</div>`}
-      ${has(p) ? `<div class="toDetail" aria-hidden="true">상세페이지로 이동 <span>→</span></div>` : ""}
+      ${has(p) ? `<div class="goto">
+        <a class="toDetail" href="${projUrl(p)}">상세페이지로 이동 →</a>
+        ${(p.troubles || []).length ? `<a class="toFix" href="${projUrl(p)}&view=trouble">문제 해결</a>` : ""}
+      </div>` : ""}
       <div class="foot">
         <div class="tech">${(p.tech || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
         <div class="ibs">${ib(l.play, icon("game"), "웹에서 플레이")}${ib(l.video, icon("yt"), "YouTube에서 보기")}${ib(l.github, GITHUB_MARK, "GitHub")}</div>
@@ -155,6 +158,36 @@ function applyTint() {
 
   box.innerHTML = PROJECTS.map(html).join("");
   $$(".pcard", box).forEach((c, i) => setup(c, PROJECTS[i]));
+
+  jump($$(".pcard", box));
+
+  // PROJECTS 옆 바로가기: 누르면 그 칸으로 이동. 목록을 보는 동안 화면 위에 남아 있음
+  function jump(cards) {
+    const head = $("#projHead"), nav = $("#jump");
+    nav.innerHTML = PROJECTS.map((p, i) => `<button><em>${String(i + 1).padStart(2, "0")}</em>${esc(p.title)}</button>`).join("");
+    const btns = $$("button", nav);
+    let picked = -1, now = -1;                               // picked: 방금 누른 칸 (직접 스크롤하기 전까지 유지)
+    function update() {
+      const top = head.getBoundingClientRect().top, line = head.offsetHeight + innerHeight * .3;
+      head.classList.toggle("stuck", top <= 0);
+      let i = picked;
+      if (i < 0) cards.forEach((c, n) => { if (c.getBoundingClientRect().top <= line) i = n; });
+      if (i === now) return;
+      now = i;
+      btns.forEach((b, n) => { b.classList.toggle("on", n === i); b.setAttribute("aria-current", n === i); });
+      const b = btns[i];
+      if (b) nav.scrollTo({ left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+    }
+    btns.forEach((b, i) => b.onclick = () => {
+      picked = i; update();
+      cards[i].style.scrollMarginTop = head.offsetHeight - 6 + "px";   // 위에 붙은 바로가기에 가리지 않게
+      cards[i].scrollIntoView({ block: "start" });
+    });
+    ["wheel", "touchmove", "keydown"].forEach(e => addEventListener(e, () => picked = -1, { passive: true }));
+    addEventListener("scroll", update, { passive: true });
+    addEventListener("resize", update);
+    update();
+  }
 
   // 커서를 올리면 칸이 커지고, 페이지 배경이 그 프로젝트의 장면과 색으로 바뀜 (bg, heroColor 가 있을 때)
   function hot(c, p, on) {

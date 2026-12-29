@@ -69,6 +69,12 @@ const PROJECTS = [
     video: "https://youtu.be/xRq9ohJxHfI",
     heroColor: ["#14131b", "#2b2738", "#c9bdf0"],    // 메인 첫 화면 바탕색 [기본색, 밝은 색, 직함·버튼의 연한 색]. 게임 분위기에 맞춰 고르기
     bg: "assets/media/bg/magic-mayhem.jpg",   // 메인에서 커서를 올렸을 때 페이지 배경이 되는 장면
+    topics: [                         // 상세 창의 탭. items 는 아래 features / troubles 의 title. title 이 highlights 와 같으면 그 설명을 함께 보여 줌
+      { title: "카메라 가림 검사 최적화", items: ["카메라 가림 검사 때문에 3초마다 화면이 34ms씩 멈췄다", "가림 검사 공간 분할", "건물이 빽빽한 마을에서 카메라가 캐릭터를 놓쳤다", "상황별 Cinemachine 카메라"] },
+      { title: "동작 데이터 조립 구조", items: ["동작 데이터 조립 구조"] },
+      { title: "행동 충돌 해결", items: ["공격과 피격·회피가 동시에 실행돼 동작이 겹쳤다", "행동 우선순위 관리자"] },
+      { title: "AI 3D 모델", items: ["AI 3D 모델 + Magica Cloth 2"] }
+    ],
     thumb: "",
     scene: "e",
     gallery: [],
@@ -172,6 +178,12 @@ const PROJECTS = [
     video: "https://youtu.be/AwU4q6FPzss",
     heroColor: ["#12151c", "#252c3a", "#afc8f0"],
     bg: "assets/media/bg/recoil-rush.jpg",
+    topics: [
+      { title: "보스 패턴 시스템", items: ["커맨드 패턴 보스 패턴"] },
+      { title: "부활 시 적·보스 초기화", items: ["보스방 도착 전에 죽으면, 부활해도 적이 되살아나지 않았다", "부활 시 적·보스 초기화"] },
+      { title: "스탯 데이터 분리", items: ["ScriptableObject 스탯 분리"] },
+      { title: "드론 · 애니메이션", items: ["드론 사격 각도 계산", "AI 스프라이트 애니메이션 · 이펙트"] }
+    ],
     thumb: "",
     scene: "d",
     gallery: [],
@@ -245,6 +257,12 @@ const PROJECTS = [
     video: "assets/media/kingdom/play.mp4",
     heroColor: ["#121819", "#253331", "#aedcc6"],
     bg: "assets/media/bg/kingdom.jpg",
+    topics: [
+      { title: "서버 저장과 구매", items: ["건물을 사면 방금 모은 재화가 사라질 수 있었다", "Supabase RPC와 RLS", "혼자 하는데 “다른 곳에서 접속했어요” 오류가 날 수 있었다"] },
+      { title: "네트워크 예외 처리", items: ["토큰 갱신과 자동 재시도", "멈추지 않는 비동기 통신", "지운 계정으로 자동 로그인하면 오류 팝업이 떴다", "서버를 바꿔 끼우는 구조"] },
+      { title: "전투 메모리 최적화", items: ["전투 중에 쓰고 버리는 메모리가 매 프레임 쌓였다", "오브젝트 풀을 썼는데도 피해 숫자가 메모리를 계속 썼다", "실제 병사와 그리는 병사 분리"] },
+      { title: "구조와 개발 방식", items: ["전투와 연출 분리", "빌드 없이 밸런스 수정", "AI 하네스 엔지니어링"] }
+    ],
     thumb: "",
     scene: "a",
     gallery: ["assets/media/kingdom/shot1.jpg", "assets/media/kingdom/shot2.jpg", "assets/media/kingdom/shot3.jpg"],
