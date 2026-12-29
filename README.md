@@ -50,3 +50,6 @@ HTML/CSS/JS만으로 만든 정적 사이트입니다. 빌드 과정 없이 GitH
 4. 1~2분 뒤 `https://내아이디.github.io` 에서 확인합니다.
 
 이후에는 파일을 고치고 `git add . && git commit -m "수정" && git push` 만 하면 바로 반영됩니다.
+
+## 올릴 때
+`assets/js`나 `assets/css`를 고쳤으면 `index.html`, `about.html`, `project.html`의 `?v=` 뒤 숫자를 바꾸세요. 방문자 브라우저가 옛 파일을 쓰지 않게 합니다.
