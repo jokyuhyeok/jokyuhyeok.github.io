@@ -6,10 +6,11 @@
 <title>게임 클라이언트 개발자 포트폴리오</title>
 <meta name="description" content="Unity 게임 클라이언트 개발자 포트폴리오">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300..900&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261229b">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300..900&family=IBM+Plex+Sans+KR:wght@600;700&family=Chakra+Petch:ital,wght@1,600&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=20261230">
 </head>
-<body>
+<body class="home">
+<div class="sceneBg" id="sceneBg" aria-hidden="true"></div>
 
 <!-- HOME: 소개 + 대표 영상 배경 재생 -->
 <header class="hero" id="home">
@@ -33,20 +34,15 @@
 <!-- PROJECTS -->
 <section class="sec alt" id="projects">
   <div class="wrap list">
-    <div class="secHead">
-      <span class="no">01</span><div><small>프로젝트</small><h2>Projects</h2></div>
-      <div class="filters right" id="filters">
-        <button class="on" data-f="all">전체</button><button data-f="team">팀</button><button data-f="solo">개인</button><button data-f="released">출시·완성</button>
-      </div>
-    </div>
-    <div id="projectList"></div>
+    <div class="secHead"><h2>Projects</h2></div>
+    <div class="deck" id="projectList"></div>
   </div>
 </section>
 
 <div id="footer"></div>
 
-<script src="assets/js/data.js?v=20261229b"></script>
-<script src="assets/js/common.js?v=20261229b"></script>
-<script src="assets/js/main.js?v=20261229b"></script>
+<script src="assets/js/data.js?v=20261230"></script>
+<script src="assets/js/common.js?v=20261230"></script>
+<script src="assets/js/main.js?v=20261230"></script>
 </body>
 </html>

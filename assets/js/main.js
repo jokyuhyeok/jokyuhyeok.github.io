@@ -4,6 +4,26 @@ const P = PROFILE;
 const projUrl = p => `project.html?id=${encodeURIComponent(p.id)}`;
 
 /* ---------- HOME ---------- */
+// 유튜브 플레이어 제어용 공식 스크립트 (유튜브 영상이 있을 때 한 번만 불러옴)
+let ytApi = null;
+const loadYt = () => ytApi ||= new Promise((ok, fail) => {
+  window.onYouTubeIframeAPIReady = () => ok(window.YT);
+  const s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  s.onerror = fail;
+  document.head.append(s);
+});
+
+// 페이지 색: 위에서 재생 중인 게임의 색. 프로젝트 칸에 커서를 올린 동안은 그 프로젝트의 색
+const tint = { playing: null, hover: null };
+function applyTint() {
+  const [tone, tone2, soft] = (tint.hover || tint.playing || {}).heroColor || ["#0f1219", "#232b3d", "#d0d5e0"];
+  const st = document.documentElement.style;
+  st.setProperty("--tone", tone);
+  st.setProperty("--tone2", tone2);
+  st.setProperty("--soft", soft || "#d0d5e0");
+}
+
 (function hero() {
   const nm = esc(P.koreanName);
   $("#heroText").innerHTML = `
@@ -38,25 +58,12 @@ const projUrl = p => `project.html?id=${encodeURIComponent(p.id)}`;
     pp.setAttribute("aria-label", v ? "재생" : "일시정지");
   }
 
-  // 유튜브 플레이어 제어용 공식 스크립트 (유튜브 영상이 있을 때 한 번만 불러옴)
-  let ytApi = null;
-  const loadYt = () => ytApi ||= new Promise((ok, fail) => {
-    window.onYouTubeIframeAPIReady = () => ok(window.YT);
-    const s = document.createElement("script");
-    s.src = "https://www.youtube.com/iframe_api";
-    s.onerror = fail;
-    document.head.append(s);
-  });
-
   function show(i) {
     idx = (i + items.length) % items.length;
     const p = items[idx], poster = ytThumb(p.video) || (p.gallery || [])[0] || "";
     t = 0; player = null; started = false; setPaused(false);
     stage.classList.remove("ready");
-    const [tone, tone2, soft] = p.heroColor || ["#0f1219", "#232b3d", "#d0d5e0"];
-    $("#home").style.setProperty("--tone", tone);
-    $("#home").style.setProperty("--tone2", tone2);
-    $("#home").style.setProperty("--soft", soft || "#d0d5e0");
+    tint.playing = p; applyTint();
     $("#scPoster").style.backgroundImage = poster ? `url("${poster}")` : "";
     tabs.forEach((b, n) => {
       b.classList.toggle("on", n === idx);
@@ -117,44 +124,101 @@ const projUrl = p => `project.html?id=${encodeURIComponent(p.id)}`;
   show(0);
 })();
 
-/* ---------- Projects ---------- */
-(function list() {
-  const box = $("#projectList");
-  const filters = { all: () => true, team: p => p.team === "team", solo: p => p.team === "solo", released: p => p.released };
-  const link = (href, t) => href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${t}</a>` : "";
-  const card = p => {
-    const l = p.links || {}, has = p.detail !== false;
-    const name = `${esc(p.title)}${p.subtitle ? " — " + esc(p.subtitle) : ""}`;
+/* ---------- Projects: 스크롤로 내려 보는 큰 칸 ---------- */
+(function deck() {
+  const box = $("#projectList"), scene = $("#sceneBg");
+  const has = p => p.detail !== false;                       // 상세 페이지가 있는 프로젝트
+
+  const ib = (href, ic, t) => href ? `<a class="ib" href="${esc(href)}" target="_blank" rel="noopener" title="${t}" aria-label="${t}">${ic}</a>` : "";
+  const html = p => {
+    const l = p.links || {}, poster = ytThumb(p.video) || p.thumb || (p.gallery || [])[0] || "";
     return `
-    <article class="card${has ? "" : " noLink"}" ${has ? `data-href="${projUrl(p)}"` : ""}>
-      ${has ? `<a class="thumb" href="${projUrl(p)}" data-hover>${mediaHTML(p.thumb || p.video, p.scene)}<span class="play"></span></a>`
-             : `<div class="thumb">${mediaHTML(p.thumb || p.video, p.scene, { label: p.title })}</div>`}
-      <div class="body">
-        <h3>${has ? `<a href="${projUrl(p)}">${name}</a>` : `<span>${name}</span>`}${p.status ? `<span class="status ${p.released ? "ship" : ""}">${esc(p.status)}</span>` : ""}</h3>
-        <div class="meta">${[p.period, p.members, p.myRole].filter(Boolean).map(esc).join(" · ")}</div>
+    <article class="pcard${has(p) ? "" : " noLink"}">
+      <div class="txt">
+        <h3>${has(p) ? `<a href="${projUrl(p)}">${esc(p.title)}</a>` : esc(p.title)}</h3>
+        ${p.myRole ? `<div class="role">${esc(p.myRole)}</div>` : ""}
+        <div class="meta">${[p.subtitle, p.status, p.period, p.members].filter(Boolean).map(esc).join(" · ")}</div>
         <p class="sum">${p.summary}</p>
-        <ul class="hl">${(p.highlights || []).map(h => `<li>${h}</li>`).join("")}</ul>
-        <div>${(p.tech || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join("")}</div>
-        <div class="links">${link(l.play, "웹에서 플레이 ↗")}${link(l.github, "GitHub ↗")}${link(l.video, "플레이 영상 ▶")}${link(l.store, "스토어 ↗")}${has ? `<a class="more" href="${projUrl(p)}">상세 보기 →</a>` : ""}</div>
+        <ul class="hl">${(p.highlights || []).map(h => `<li>${h.title ? `<strong>${esc(h.title)}</strong>${h.desc}` : h}</li>`).join("")}</ul>
+      </div>
+      ${p.video || poster ? `<div class="mov"${poster ? ` style="background-image:url('${esc(poster)}')"` : ""}>
+        <div class="live"></div>
+        <button class="snd" aria-label="소리 켜기" hidden>${icon("mute")}</button>
+      </div>` : `<div class="mov none" aria-hidden="true">${esc(p.title)}</div>`}
+      ${has(p) ? `<div class="toDetail" aria-hidden="true">상세페이지로 이동 <span>→</span></div>` : ""}
+      <div class="foot">
+        <div class="tech">${(p.tech || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>
+        <div class="ibs">${ib(l.play, icon("game"), "웹에서 플레이")}${ib(l.video, icon("yt"), "YouTube에서 보기")}${ib(l.github, GITHUB_MARK, "GitHub")}</div>
       </div>
     </article>`;
   };
-  function render(key) {
-    const items = PROJECTS.filter(filters[key]);
-    box.innerHTML = items.length ? items.map(card).join("") : `<p class="empty">해당하는 프로젝트가 없습니다.</p>`;
-    bindHoverVideos(box);
-    // 카드의 빈 곳 어디를 눌러도 상세로 (GitHub 같은 링크는 그대로 동작)
-    $$(".card[data-href]", box).forEach(c => {
-      c.addEventListener("click", e => {
-        if (e.target.closest("a")) return;
-        if (getSelection().toString()) return;               // 글자를 드래그해 복사할 때는 이동하지 않음
-        if (e.ctrlKey || e.metaKey) open(c.dataset.href, "_blank"); else location.href = c.dataset.href;
-      });
-    });
+
+  box.innerHTML = PROJECTS.map(html).join("");
+  $$(".pcard", box).forEach((c, i) => setup(c, PROJECTS[i]));
+
+  // 커서를 올리면 칸이 커지고, 페이지 배경이 그 프로젝트의 장면과 색으로 바뀜 (bg, heroColor 가 있을 때)
+  function hot(c, p, on) {
+    c.classList.toggle("hot", on);
+    if (on && p.bg) scene.style.backgroundImage = `url("${p.bg}")`;
+    scene.classList.toggle("on", !!(on && p.bg));
+    tint.hover = on && p.heroColor ? p : null;
+    applyTint();
   }
-  $$("#filters button").forEach(b => b.onclick = () => {
-    $$("#filters button").forEach(x => x.classList.toggle("on", x === b));
-    render(b.dataset.f);
-  });
-  render("all");
+
+  function setup(c, p) {
+    c.addEventListener("mouseenter", () => matchMedia("(hover:hover)").matches && hot(c, p, true));
+    c.addEventListener("mouseleave", () => hot(c, p, false));
+    c.addEventListener("focusin", e => e.target.matches(":focus-visible") && hot(c, p, true));
+    c.addEventListener("focusout", () => !c.matches(":hover") && hot(c, p, false));
+    if (has(p)) c.addEventListener("click", e => {
+      if (e.target.closest("a,button") || getSelection().toString()) return;   // 버튼이나 글자 드래그는 이동하지 않음
+      if (e.ctrlKey || e.metaKey) open(projUrl(p), "_blank"); else location.href = projUrl(p);
+    });
+    if (p.video) media(c, p);
+  }
+
+  // 영상은 칸이 화면에 보일 때 불러와 재생
+  function media(c, p) {
+    const slot = $(".live", c), snd = $(".snd", c);
+    let live = null, muted = true;                           // live: 이 칸의 영상 { play, pause, mute }
+    const ready = () => { slot.classList.add("on"); snd.hidden = false; };
+    function setMuted(on) {
+      muted = on; live && live.mute(on);
+      snd.innerHTML = icon(on ? "mute" : "sound");
+      snd.setAttribute("aria-label", on ? "소리 켜기" : "소리 끄기");
+    }
+    snd.onclick = () => setMuted(!muted);
+
+    function start() {
+      if (p.bg) new Image().src = p.bg;                       // 커서를 올렸을 때 바로 보이게 미리 받아 둠
+      slot.innerHTML = mediaHTML(p.video, p.scene, { autoplay: true, background: true, embed: p.videoEmbed !== false });
+      const v = $("video", slot), frame = $("iframe", slot);
+      if (v) {
+        live = { play: () => v.play().catch(() => {}), pause: () => { setMuted(true); v.pause(); }, mute: on => v.muted = on };
+        v.addEventListener("playing", ready, { once: true });
+        live.play();
+      } else if (frame) {
+        frame.tabIndex = -1;
+        live = { play() {}, pause() {}, mute() {} };
+        loadYt().then(YT => {
+          let first = true;
+          const pl = new YT.Player(frame, { events: {
+            onReady: () => {
+              // 멈췄다 켜면 유튜브 표시가 뜨므로, 화면 밖에서는 멈추지 않고 소리만 끔
+              live = { play() {}, pause: () => setMuted(true), mute: on => on ? pl.mute() : pl.unMute() };
+              pl.mute(); pl.playVideo();
+            },
+            onStateChange: e => {
+              if (e.data === 1 && first) { first = false; setTimeout(ready, 4500); }   // 유튜브 아이콘이 사라진 뒤에
+              if (e.data === 0) { pl.seekTo(0); pl.playVideo(); }
+            }
+          } });
+        }).catch(ready);
+      }
+    }
+
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) live ? live.play() : start(); else if (live) live.pause();
+    }, { threshold: .35 }).observe(c);
+  }
 })();

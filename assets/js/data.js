@@ -29,7 +29,7 @@ const PROFILE = {
   resume: "",                         // 이력서 PDF 경로 (예: assets/media/resume.pdf)
   photo: "",                          // 프로필 사진 (예: assets/media/profile.jpg). 비우면 이니셜이 보임
   field: "Unity 클라이언트 개발 (게임 · 실시간 3D)",
-  school: "OO대학교 / 컴퓨터공학과",
+  school: "",                         // 학교 / 전공. 비우면 숨겨짐
   aboutHeadline: "“끝까지 확인하는” 습관으로, 팀이 믿고 맡길 수 있는 클라이언트 개발자 <b>조규혁</b>입니다.",
   strengths: [                        // About 아래 강점 카드 2개
     { icon: "🔍", title: "측정하고, 고치고, 다시 측정합니다.", desc: "느낌이 아니라 Profiler 수치와 재현 영상으로 문제를 확인하고 결과를 남깁니다." },
@@ -39,17 +39,9 @@ const PROFILE = {
     "게임을 만들며 가장 오래 붙잡는 건 <b>“왜 이렇게 보이지?”</b>라는 질문입니다.",
     "증상을 재현하고, 원인을 측정하고, 고친 뒤 다시 측정하는 과정을 기록으로 남깁니다."
   ],
-  /* Career & Contact 섹션 — 해당 없는 항목은 [] 로 비워 두면 숨겨집니다 */
-  career: [
-    { group: "교육", items: [
-      { period: "2026.01 – 2026.12", title: "OO 게임 개발 부트캠프", desc: "Unity 클라이언트 과정 수료 · 팀 프로젝트 3회" },
-      { period: "2020.03 – 2026.02", title: "OO대학교 컴퓨터공학과", desc: "졸업 (학점 0.0 / 4.5)" }
-    ]},
-    { group: "자격 · 수상", items: [
-      { period: "2026.10", title: "OO 게임잼 우수상", desc: "48시간 · 4인 팀 · 클라이언트 담당" },
-      { period: "2025.06", title: "정보처리기사", desc: "한국산업인력공단" }
-    ]}
-  ],
+  /* Career & Contact 섹션 — 비어 있으면 이력은 숨기고 연락처만 보입니다. 채우는 형식:
+     { group: "교육", items: [ { period: "시작 – 끝", title: "이름", desc: "설명" } ] } */
+  career: [],
   skills: [
     { group: "Engine / Language", items: ["Unity 6", "C#", "HLSL 기초", "C++ (자료구조/알고리즘)"] },
     { group: "Network", items: ["Photon PUN2", "Netcode for GameObjects", "Steamworks"] },
@@ -58,7 +50,8 @@ const PROFILE = {
 };
 
 /* 프로젝트 목록 — 위에서부터 순서대로 보입니다.
-   detail: false 인 프로젝트는 목록 카드만 보이고 상세 페이지가 없습니다.
+   detail: false 인 프로젝트는 상세 페이지가 없어 눌러도 이동하지 않습니다.
+   video 나 thumb 를 넣으면 칸 오른쪽에, bg 를 넣으면 커서를 올렸을 때 페이지 배경에 나옵니다.
    video 에 유튜브 주소를 넣으면 메인/상세에서 유튜브 영상이, 카드에서는 유튜브 썸네일이 보입니다. */
 const PROJECTS = [
   {
@@ -75,14 +68,15 @@ const PROJECTS = [
     myRole: "근거리 플레이어 · 3D 모델링",
     video: "https://youtu.be/xRq9ohJxHfI",
     heroColor: ["#14131b", "#2b2738", "#c9bdf0"],    // 메인 첫 화면 바탕색 [기본색, 밝은 색, 직함·버튼의 연한 색]. 게임 분위기에 맞춰 고르기
+    bg: "assets/media/bg/magic-mayhem.jpg",   // 메인에서 커서를 올렸을 때 페이지 배경이 되는 장면
     thumb: "",
     scene: "e",
     gallery: [],
     summary: "두 캐릭터를 언제든 바꿔 가며 싸우는 <b>3D 서브컬처 액션</b>. 동작 데이터 구조, 행동 충돌 규칙, 상황별 카메라와 그 최적화를 맡았습니다.",
     highlights: [
-      "카메라 가림 검사 <b>2.9ms → 0.003ms</b>, 3초마다 생기던 <b>34ms 멈춤 제거</b> (Profiler)",
-      "동작 데이터 <b>8개 · 구간 31개</b>를 실행 코드 수정 없이 조립 (ScriptableObject)",
-      "우선순위 규칙 + 입력 예약으로 공격·스킬·회피·피격 충돌 해결"
+      { title: "카메라 가림 검사 최적화", desc: "프레임당 검사 비용 <b>2.9ms → 0.003ms</b>, 3초마다 생기던 <b>34ms 멈춤 제거</b> (Profiler)" },
+      { title: "동작 데이터 조립 구조", desc: "동작 데이터 <b>8개 · 구간 31개</b>를 실행 코드 수정 없이 조립 (ScriptableObject)" },
+      { title: "행동 충돌 해결", desc: "<b>우선순위 규칙 + 입력 예약</b>으로 공격·스킬·회피·피격 충돌 해결" }
     ],
     tech: ["Unity 6", "C#", "Cinemachine", "ScriptableObject", "Magica Cloth 2"],
     links: { github: "", video: "https://youtu.be/xRq9ohJxHfI", store: "" },
@@ -177,14 +171,15 @@ const PROJECTS = [
     myRole: "적 몬스터 · 보스 몬스터",
     video: "https://youtu.be/AwU4q6FPzss",
     heroColor: ["#12151c", "#252c3a", "#afc8f0"],
+    bg: "assets/media/bg/recoil-rush.jpg",
     thumb: "",
     scene: "d",
     gallery: [],
     summary: "총을 쏠 때의 <b>반동으로만 이동</b>하는 2D 액션 플랫포머. 적 3종과 3페이즈 보스의 패턴·AI·데이터 구조를 맡았습니다.",
     highlights: [
-      "공격 <b>6종</b>으로 <b>3페이즈 · 43개 명령</b>의 보스 패턴 조립 (커맨드 패턴)",
-      "부활 시 보스 초기화 오류가 <b>적 초기화까지 막던 버그</b> 수정 (옵저버 패턴)",
-      "적 3종 + 보스 스탯을 ScriptableObject <b>4개</b>로 분리, 코드 수정 없이 밸런스 조정"
+      { title: "보스 패턴 시스템", desc: "공격 <b>6종</b>으로 <b>3페이즈 · 43개 명령</b>의 보스 패턴 조립 (커맨드 패턴)" },
+      { title: "부활 시 적·보스 초기화", desc: "보스 초기화 오류가 <b>적 초기화까지 막던 버그</b> 수정 (옵저버 패턴)" },
+      { title: "스탯 데이터 분리", desc: "적 3종 + 보스 스탯을 ScriptableObject <b>4개</b>로 분리, 코드 수정 없이 밸런스 조정" }
     ],
     tech: ["Unity 6", "C#", "Command 패턴", "Observer 패턴", "ScriptableObject"],
     links: { github: "", video: "https://youtu.be/AwU4q6FPzss", store: "" },
@@ -249,14 +244,15 @@ const PROJECTS = [
     myRole: "기획 · 클라이언트 · 서버",
     video: "assets/media/kingdom/play.mp4",
     heroColor: ["#121819", "#253331", "#aedcc6"],
+    bg: "assets/media/bg/kingdom.jpg",
     thumb: "",
     scene: "a",
     gallery: ["assets/media/kingdom/shot1.jpg", "assets/media/kingdom/shot2.jpg", "assets/media/kingdom/shot3.jpg"],
     summary: "고기·나무·금을 모아 왕국을 키우는 <b>인크리멘탈 게임</b>. 게임 규칙은 단순하게 두고 <b>서버 연동과 네트워크 예외 처리</b>를 제대로 만드는 것을 목표로 했습니다.",
     highlights: [
-      "저장과 구매를 <b>한 트랜잭션</b>으로 묶어 재화 손실 방지 (Supabase RPC)",
-      "토큰 갱신 · 자동 재시도 · 요청 ID로 <b>끊김과 중복 요청</b> 처리",
-      "전투 코드의 프레임당 메모리 할당 <b>140 B → 9.6 B</b> (Profiler)"
+      { title: "서버 저장과 구매", desc: "저장과 구매를 <b>한 트랜잭션</b>으로 묶어 재화 손실 방지 (Supabase RPC)" },
+      { title: "네트워크 예외 처리", desc: "토큰 갱신 · 자동 재시도 · 요청 ID로 <b>끊김과 중복 요청</b> 처리" },
+      { title: "전투 메모리 최적화", desc: "전투 코드의 프레임당 메모리 할당 <b>140 B → 9.6 B</b> (Profiler)" }
     ],
     tech: ["Unity 6", "C#", "URP 2D", "Awaitable", "Supabase", "PostgreSQL", "Claude Code"],
     links: { play: "https://jokyuhyeok.itch.io/five-towers", github: "https://github.com/jokyuhyeok/five-towers", video: "", store: "" },

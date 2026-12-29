@@ -18,6 +18,11 @@ $("#infos").innerHTML = [
 $("#strengths").innerHTML = (P.strengths || []).map(s => `<div class="str"><h4>${esc(s.icon || "")} ${esc(s.title)}</h4><p>${s.desc}</p></div>`).join("");
 
 /* ---------- 02 Career & Contact ---------- */
+if (!(P.career || []).some(g => g.items && g.items.length)) {   // 이력이 비어 있으면 연락처 섹션으로
+  $("#careerList").hidden = true;
+  $("#career .secHead small").textContent = "연락처";
+  $("#career .secHead h2").textContent = "Contact";
+}
 $("#careerList").innerHTML = (P.career || []).filter(g => g.items && g.items.length).map(g => `
   <div class="tl"><h4>${esc(g.group)}</h4><ol>${g.items.map(it =>
     `<li><div class="p">${esc(it.period)}</div><strong>${esc(it.title)}</strong><span>${esc(it.desc || "")}</span></li>`).join("")}</ol></div>`).join("");

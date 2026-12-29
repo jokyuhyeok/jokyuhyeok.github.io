@@ -28,7 +28,7 @@ function mediaHTML(src, scene = "a", opts = {}) {
   if (src && isVideo(src)) {
     const auto = opts.autoplay ? "autoplay" : "";
     const ctl = opts.controls ? "controls" : "";
-    return `<div class="media"><video src="${esc(src)}" muted loop playsinline preload="metadata" ${auto} ${ctl}></video></div>`;
+    return `<div class="media"><video src="${esc(src)}" muted loop playsinline preload="metadata" ${opts.poster ? `poster="${esc(opts.poster)}"` : ""} ${auto} ${ctl}></video></div>`;
   }
   if (src) return `<div class="media"><img src="${esc(src)}" alt="" loading="lazy"></div>`;
   return `<div class="ph ph-${esc(scene || "a")}">${esc(opts.label || "")}</div>`;
@@ -44,6 +44,9 @@ const ICONS = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
   pin: '<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   github: '<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>',
+  yt: '<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10.3 9.2 4.8 2.8-4.8 2.8z"/>',
+  mute: '<path d="M11 5.5 6.5 9H3v6h3.5l4.5 3.5z"/><path d="m15.5 9.5 5 5m0-5-5 5"/>',
+  sound: '<path d="M11 5.5 6.5 9H3v6h3.5l4.5 3.5z"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.8 6.5a8 8 0 0 1 0 11"/>',
   pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
   file: '<path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>'
 };

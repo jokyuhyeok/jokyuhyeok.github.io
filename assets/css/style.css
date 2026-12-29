@@ -51,7 +51,7 @@ img,video{display:block;max-width:100%}
 .hero{--vw:clamp(54vw,(100svh - 130px)*16/9,65vw);--gut:max(32px,(100vw - 1560px)/2);
   --text:#eef1f6;--strong:#fff;--sub:#d0d5e0;--lead:#e3e7ef;--mint:#5ad1c4;
   position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;color:var(--text);
-  background:radial-gradient(60vw 46vw at 12% 30%,var(--tone2),transparent 75%),var(--tone);transition:--tone 1.8s,--tone2 1.8s,--soft 1.8s}
+}
 .hero .wrap{width:min(1560px,100% - 64px)}
 .heroMain{min-height:calc(var(--vw)*9/16);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:24px 0}
 .heroMain>*{max-width:calc(100vw - var(--vw) - var(--gut) - 8px)}
@@ -132,6 +132,7 @@ img,video{display:block;max-width:100%}
 .photo .ini{font-size:90px;font-weight:900;color:#d9dce3}
 .aboutHead{font-size:clamp(24px,2.5vw,34px);font-weight:800;line-height:1.45;letter-spacing:-1px;margin-bottom:30px}
 .infos{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.infos>:last-child:nth-child(odd){grid-column:1/-1}
 .info{display:flex;align-items:center;gap:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 .ico{width:48px;height:48px;border-radius:12px;background:var(--warm2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .ico svg{width:22px;height:22px;stroke:var(--c1);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -179,6 +180,7 @@ img,video{display:block;max-width:100%}
 
 /* ================= CAREER & CONTACT ================= */
 .career{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;margin-bottom:56px}
+.career[hidden]{display:none}
 .tl{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px 28px}
 .tl h4{font-size:13px;letter-spacing:2px;color:var(--ink);margin-bottom:18px}
 .tl ol{list-style:none;position:relative;padding-left:22px}
@@ -374,3 +376,81 @@ html[data-theme="light"] .tl li::before{background:#fff}
 .btn .ghMark{width:19px;height:19px;fill:currentColor;stroke:none}
 .back{margin-bottom:34px}
 #about.sec{padding-top:44px}
+
+/* ================= 메인 페이지: 어두운 바탕 =================
+   재생 중인 게임의 색(--tone / --tone2 / --soft)이 페이지 전체에 은은하게 이어집니다. 테마와 상관없이 항상 어둡습니다 */
+html{transition:--tone 1.8s,--tone2 1.8s,--soft 1.8s}
+html:has(body.home){color-scheme:dark}
+body.home{
+  --title:"IBM Plex Sans KR","Noto Sans KR",sans-serif;      /* 프로젝트 이름 */
+  --label:"Chakra Petch","IBM Plex Sans KR",sans-serif;      /* 영문 섹션 제목 */
+  --text:#eef1f6; --strong:#fff; --sub:#cbd1dc; --muted:#a3abba; --dim:#98a0b0; --line:rgba(255,255,255,.1); --edge:rgba(255,255,255,.08);
+  background:var(--tone);color:var(--text)}
+body.home::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60vw 46vw at 12% 26%,var(--tone2),transparent 75%),radial-gradient(60vw 60vh at 95% 100%,var(--tone2),transparent 75%)}
+.home .sec{padding:64px 0 80px;background:none}
+.home .list{max-width:1180px}
+.home .secHead{align-items:center;padding-bottom:14px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.home .secHead h2{font:italic 600 34px/1.2 var(--label);letter-spacing:0;text-transform:uppercase}
+.home :focus-visible{outline:2px solid var(--soft);outline-offset:3px}
+
+/* 커서를 올린 프로젝트의 장면이 페이지 전체 배경으로 (글이 읽히도록 바탕색을 얇게 덮음) */
+.sceneBg{position:fixed;inset:-12px;z-index:-1;pointer-events:none;background:center/cover no-repeat;filter:blur(3px);opacity:0;transition:opacity .7s}
+.sceneBg::after{content:"";position:absolute;inset:0;background:var(--tone);opacity:.58}
+.sceneBg.on{opacity:1}
+
+.deck{display:grid;gap:30px}
+.ib,.snd{display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:4px;background:color-mix(in srgb,var(--tone2) 85%,#fff 6%);color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+.ib:hover,.snd:hover{background:color-mix(in srgb,var(--tone2) 70%,#fff 22%);border-color:rgba(255,255,255,.4)}
+.ib svg,.snd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ib .ghMark{fill:currentColor;stroke:none}
+
+.pcard{position:relative;border:1px solid rgba(255,255,255,.12);background:color-mix(in srgb,color-mix(in srgb,var(--tone2) 62%,var(--tone)) 93%,transparent);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 24px),calc(100% - 24px) 100%,0 100%)}
+.pcard::after{content:"";position:absolute;right:-1px;bottom:-1px;width:24px;height:24px;pointer-events:none;   /* 잘린 모서리의 선 */
+  background:linear-gradient(to bottom right,transparent calc(50% - 1.5px),rgba(255,255,255,.22) calc(50% - 1px),transparent 50%)}
+.pcard{display:grid;grid-template:"txt mov" 1fr "go foot" auto/minmax(0,1fr) minmax(0,1.12fr);gap:20px 34px;padding:26px 30px;cursor:pointer;
+  transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
+.pcard.noLink{cursor:default}
+.pcard.hot{transform:scale(1.035);border-color:color-mix(in srgb,var(--soft) 60%,transparent)}
+.txt{grid-area:txt}
+.home h3{font:700 25px/1.35 var(--title);letter-spacing:-.01em;color:#fff}
+.home .role{font-size:15px;font-weight:600;color:var(--soft);margin-top:2px}
+.home .meta{font-size:13px;word-break:keep-all;color:var(--dim);margin:6px 0 0}
+.pcard .meta{padding-bottom:14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.home .sum{font-size:15px;line-height:1.65;color:var(--sub);word-break:keep-all;margin-bottom:14px}
+.home .hl{font-size:14px;line-height:1.6;color:var(--sub);word-break:keep-all;margin:0}
+.home .hl li{position:relative;padding-left:17px;margin-bottom:11px}
+.home .hl li:last-child{margin-bottom:0}
+.home .hl li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;background:var(--soft);clip-path:polygon(0 0,100% 0,100% 55%,55% 100%,0 100%)}
+.home .hl strong{display:block;font-size:15px;font-weight:600;color:var(--soft)}
+.home .hl b,.home .sum b{color:#fff;font-weight:600}
+
+.mov{grid-area:mov;align-self:start;position:relative;overflow:hidden;aspect-ratio:16/9;background:#000 center/cover no-repeat}
+.mov.none{display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.2);border:1px solid var(--line);color:var(--dim);font:600 22px var(--title);text-align:center}   /* 영상이나 사진이 없는 프로젝트 */
+.live{position:absolute;inset:0;opacity:0;transition:opacity .6s;pointer-events:none}
+.live.on{opacity:1}
+.live .media{position:absolute;inset:0}
+.live iframe{top:-90px;height:calc(100% + 180px)}
+.snd{position:absolute;right:10px;top:10px;width:36px;height:36px;background:rgba(12,14,20,.78)}
+.snd[hidden]{display:none}
+
+.toDetail{grid-area:go;align-self:center;justify-self:start;padding:10px 16px;border-radius:4px;background:color-mix(in srgb,var(--soft) 65%,#fff);color:#1a1d26;font-size:15px;font-weight:600;
+  opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s}
+.pcard.hot .toDetail{opacity:1;transform:none}
+.foot{grid-area:foot;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.home .tech{display:flex;flex-wrap:wrap;gap:6px}
+.home .tech span{padding:3px 8px;border:1px solid color-mix(in srgb,var(--soft) 38%,transparent);border-radius:2px;background:rgba(0,0,0,.18);font-size:12.5px;font-weight:500;color:#e6e9f0}
+.ibs{display:flex;gap:6px}
+.ib{width:42px;height:42px}
+
+@media (max-width:960px){
+  .pcard{grid-template:"mov" auto "txt" auto "foot" auto "go" auto/minmax(0,1fr);min-height:0;gap:18px;padding:16px 16px 20px}
+}
+@media (max-width:720px){
+  .home .sec{padding:44px 0 56px}
+  .home .secHead h2{font-size:28px}
+  .home h3{font-size:21px}
+}
+/* 커서가 없는 휴대폰에서는 이동 안내를 항상 보여 줌 */
+@media (hover:none){.toDetail{opacity:1;transform:none}}
