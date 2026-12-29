@@ -24,7 +24,7 @@ const PROFILE = {
   ],
   tags: ["Unity 6", "C#", "Photon / NGO", "Game Client"],
   email: "you@example.com",
-  github: "https://github.com/yourname",
+  github: "https://github.com/jokyuhyeok",
   blog: "",                           // 없으면 비워 두기
   resume: "",                         // 이력서 PDF 경로 (예: assets/media/resume.pdf)
   photo: "",                          // 프로필 사진 (예: assets/media/profile.jpg). 비우면 이니셜이 보임
