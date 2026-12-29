@@ -23,7 +23,6 @@ const PROFILE = {
     { value: "8인 동기화", label: "멀티플레이" }
   ],
   tags: ["Unity 6", "C#", "Photon / NGO", "Game Client"],
-  heroSkills: ["Unity 6", "C#", "Cinemachine", "ScriptableObject", "Unity Profiler", "디자인 패턴"],  // 메인에 보일 대표 기술 (한두 줄)
   email: "you@example.com",
   github: "https://github.com/yourname",
   blog: "",                           // 없으면 비워 두기

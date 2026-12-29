@@ -1,5 +1,4 @@
-// 메인 페이지: HOME(대표 영상) → 스크린샷 띠 → 01 About → 02 Projects → 03 Career & Contact
-document.body.insertAdjacentHTML("afterbegin", sideHTML(true, "home"));
+// 메인 페이지: HOME(대표 영상) → Projects (소개·이력은 about.html)
 $("#footer").outerHTML = footerHTML();
 const P = PROFILE;
 const projUrl = p => `project.html?id=${encodeURIComponent(p.id)}`;
@@ -12,10 +11,10 @@ const projUrl = p => `project.html?id=${encodeURIComponent(p.id)}`;
     <div class="lead">${esc(P.heroLead || "")}</div>
     <h1><span class="grad">${nm}</span>입니다<span class="dot">.</span></h1>
     <p class="intro">${P.tagline}</p>
-    <div class="hskills">${(P.heroSkills || (P.skills || []).flatMap(s => s.items.slice(0, 2))).map(i => `<span class="chip">${esc(i)}</span>`).join("")}</div>
     <div class="cta">
       <a class="btn pri" href="#projects">포트폴리오 보기 &nbsp;→</a>
-      ${P.github ? `<a class="btn ghost" href="${esc(P.github)}" target="_blank" rel="noopener">GitHub</a>` : ""}
+      <a class="btn ghost" href="about.html">${icon("user")}소개 · 이력</a>
+      ${P.github ? `<a class="btn ghost" href="${esc(P.github)}" target="_blank" rel="noopener">${GITHUB_MARK}GitHub</a>` : ""}
       ${P.email ? `<a class="btn ghost" href="mailto:${esc(P.email)}">${icon("mail")}${esc(P.email)}</a>` : ""}
     </div>`;
 
@@ -59,41 +58,7 @@ const projUrl = p => `project.html?id=${encodeURIComponent(p.id)}`;
   show(0);
 })();
 
-/* ---------- 스크린샷 띠 ---------- */
-(function strip() {
-  // 각 프로젝트의 gallery 이미지. 없으면 기능 카드 장면, 그것도 없으면 프로젝트 장면 자리표시
-  let shots = [];
-  PROJECTS.filter(p => p.detail !== false).forEach(p => {
-    const g = (p.gallery || []).map(src => ({ p, src, scene: p.scene }));
-    if (g.length) shots.push(...g);
-    else {
-      const f = (p.features || []).filter(f => !f.code).map(f => ({ p, src: f.media, scene: f.scene || p.scene }));
-      shots.push(...(f.filter(s => s.src).length ? f.filter(s => s.src) : [{ p, src: p.thumb || p.video, scene: p.scene }]));
-    }
-  });
-  if (!shots.length) { $(".strip").remove(); return; }
-  while (shots.length < 8) shots = shots.concat(shots);           // 화면을 채울 만큼 반복
-  const one = shots.map(s => `<a class="shot" href="${projUrl(s.p)}">${mediaHTML(s.src, s.scene, { autoplay: isVideo(s.src) })}<span>${esc(s.p.title)}</span></a>`).join("");
-  $("#track").innerHTML = one + one;                               // 끊김 없이 돌도록 두 번
-  $$("#track .shot").forEach((a, i) => { if (i >= shots.length) a.setAttribute("aria-hidden", "true"), a.tabIndex = -1; });
-})();
-
-/* ---------- 01 About ---------- */
-$("#photo").innerHTML = P.photo ? `<img src="${esc(P.photo)}" alt="${esc(P.koreanName)} 사진">` : `<span class="ini">${esc((P.koreanName || "N").slice(0, 1))}</span>`;
-$("#aboutHead").innerHTML = P.aboutHeadline;
-const info = (ic, label, value, href) => {
-  const tag = href ? "a" : "div", h = href ? ` href="${esc(href)}"${href.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}` : "";
-  return `<${tag} class="info"${h}><span class="ico">${icon(ic)}</span><div><small>${esc(label)}</small><strong>${esc(value)}</strong></div></${tag}>`;
-};
-$("#infos").innerHTML = [
-  info("user", "이름", P.koreanName),
-  info("box", "지원 분야", P.field),
-  P.email && info("mail", "이메일", P.email),
-  P.school && info("pin", "학교 / 전공", P.school)
-].filter(Boolean).join("");
-$("#strengths").innerHTML = (P.strengths || []).map(s => `<div class="str"><h4>${esc(s.icon || "")} ${esc(s.title)}</h4><p>${s.desc}</p></div>`).join("");
-
-/* ---------- 02 Projects ---------- */
+/* ---------- Projects ---------- */
 (function list() {
   const box = $("#projectList");
   const filters = { all: () => true, team: p => p.team === "team", solo: p => p.team === "solo", released: p => p.released };
@@ -133,31 +98,4 @@ $("#strengths").innerHTML = (P.strengths || []).map(s => `<div class="str"><h4>$
     render(b.dataset.f);
   });
   render("all");
-})();
-
-/* ---------- 03 Career & Contact ---------- */
-$("#careerList").innerHTML = (P.career || []).filter(g => g.items && g.items.length).map(g => `
-  <div class="tl"><h4>${esc(g.group)}</h4><ol>${g.items.map(it =>
-    `<li><div class="p">${esc(it.period)}</div><strong>${esc(it.title)}</strong><span>${esc(it.desc || "")}</span></li>`).join("")}</ol></div>`).join("");
-$("#contactList").innerHTML = [
-  P.email && info("mail", "Email", P.email, "mailto:" + P.email),
-  P.github && info("github", "GitHub", P.github.replace(/^https?:\/\//, ""), P.github),
-  P.blog && info("pen", "Blog", P.blog.replace(/^https?:\/\//, ""), P.blog),
-  P.resume && info("file", "이력서", "PDF 열기", P.resume)
-].filter(Boolean).join("");
-
-/* ---------- 사이드바: 지금 보고 있는 섹션 표시 ---------- */
-(function spy() {
-  const links = $$(".side nav a");
-  const secs = MENU.map(m => document.getElementById(m.id)).filter(Boolean);
-  function update() {
-    let cur = secs[0].id;
-    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-    if (atBottom) cur = secs[secs.length - 1].id;
-    else secs.forEach(s => { if (s.getBoundingClientRect().top <= innerHeight * 0.4) cur = s.id; });
-    links.forEach(a => a.classList.toggle("on", a.dataset.sec === cur));
-  }
-  addEventListener("scroll", update, { passive: true });
-  addEventListener("resize", update);
-  update();
 })();

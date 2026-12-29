@@ -1,5 +1,4 @@
 // 프로젝트 상세: project.html?id=project-a#features
-document.body.insertAdjacentHTML("afterbegin", navHTML());
 $("#footer").outerHTML = footerHTML();
 
 const id = new URLSearchParams(location.search).get("id");
