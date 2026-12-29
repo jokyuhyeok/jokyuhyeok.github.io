@@ -44,14 +44,6 @@ function applyTint() {
   const isYt = p => ytId(p.video) && p.videoEmbed !== false;
   let idx = 0, paused = false, t = 0, player = null, started = false;
 
-  $("#scTabs").innerHTML = items.map((p, i) => `
-    <button class="tab" data-i="${i}">
-      <span class="line"><i></i></span>
-      <span class="tt"><em>${String(i + 1).padStart(2, "0")}</em><strong>${esc(p.title)}</strong></span>
-      <small>${esc(p.showcaseLine || p.subtitle || "")}</small>
-    </button>`).join("");
-  const tabs = $$("#scTabs .tab");
-
   function setPaused(v) {
     paused = v;
     pp.classList.toggle("paused", v);
@@ -65,13 +57,10 @@ function applyTint() {
     stage.classList.remove("ready");
     tint.playing = p; applyTint();
     $("#scPoster").style.backgroundImage = poster ? `url("${poster}")` : "";
-    tabs.forEach((b, n) => {
-      b.classList.toggle("on", n === idx);
-      b.setAttribute("aria-current", n === idx);
-      $("i", b).style.width = "0";
-    });
     $("#scMore").href = projUrl(p);
     $("#scMore").hidden = p.detail === false;
+    $("#scMore").setAttribute("aria-label", `${p.title} 상세 보기`);
+    $("#scYt").setAttribute("aria-label", `${p.title} YouTube에서 보기`);
     $("#scYt").href = p.video || "#";
     $("#scYt").hidden = !ytId(p.video);
 
@@ -100,7 +89,7 @@ function applyTint() {
     } else begin();
   }
 
-  // 진행 막대. 유튜브는 p.showSeconds(기본 60초) 보여 준 뒤, 영상이 없으면 8초 뒤 다음으로
+  // 자동으로 다음 게임으로. 유튜브는 p.showSeconds(기본 60초) 보여 준 뒤, 영상이 없으면 8초 뒤 다음으로
   setInterval(() => {
     const p = items[idx], v = $("video", screen);
     if (paused) return;
@@ -108,11 +97,9 @@ function applyTint() {
     if (v) { t = v.currentTime; dur = v.duration || 0; }
     else if (player && started) { t = player.getCurrentTime(); dur = Math.min(dur, player.getDuration() || dur); }
     else t += .2;
-    $("i", tabs[idx]).style.width = (dur ? Math.min(t / dur, 1) * 100 : 0) + "%";
     if (!v && t >= dur) show(idx + 1);
   }, 200);
 
-  tabs.forEach((b, n) => b.onclick = () => { if (n !== idx) show(n); });
   $("#scPrev").onclick = () => show(idx - 1);
   $("#scNext").onclick = () => show(idx + 1);
   pp.onclick = () => {
@@ -130,6 +117,8 @@ function applyTint() {
   const has = p => p.detail !== false;                       // 상세 페이지가 있는 프로젝트
 
   const ib = (href, ic, t) => href ? `<a class="ib" href="${esc(href)}" target="_blank" rel="noopener" title="${t}" aria-label="${t}">${ic}</a>` : "";
+  // 커서를 올리면 이름 자리에 "상세페이지로 이동"이 나타남
+  const goBtn = (href, name) => `<a href="${href}"><span>${name}</span><span class="on" aria-hidden="true">상세페이지로 이동 →</span></a>`;
   const html = p => {
     const l = p.links || {}, poster = ytThumb(p.video) || p.thumb || (p.gallery || [])[0] || "";
     return `
@@ -146,8 +135,8 @@ function applyTint() {
         <button class="snd" aria-label="소리 켜기" hidden>${icon("mute")}</button>
       </div>` : `<div class="mov none" aria-hidden="true">${esc(p.title)}</div>`}
       ${has(p) ? `<div class="goto">
-        <a class="toDetail" href="${projUrl(p)}">상세페이지로 이동 →</a>
-        ${(p.troubles || []).length ? `<a class="toFix" href="${projUrl(p)}&view=trouble">문제 해결</a>` : ""}
+        ${goBtn(projUrl(p), "구현 내용")}
+        ${(p.troubles || []).length ? goBtn(projUrl(p) + "&view=trouble", "문제 해결") : ""}
       </div>` : ""}
       <div class="foot">
         <div class="tech">${(p.tech || []).map(t => `<span>${esc(t)}</span>`).join("")}</div>

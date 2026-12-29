@@ -399,31 +399,5 @@ const PROJECTS = [
     highlights: [],
     tech: ["Python", "Stable Diffusion", "BLIP", "CLIP", "강화학습"],
     links: {}
-  },
-  {
-    id: "shooter-2d", detail: false,
-    title: "2D 종스크롤 슈팅",
-    subtitle: "디자인 패턴 적용 연습",
-    status: "", released: false,
-    period: "", members: "", myRole: "",
-    video: "", thumb: "", scene: "a",
-    summary: "2D 종스크롤 슈팅 게임을 만들며 <b>구조를 설계하는 능력</b>을 기르고, 디자인 패턴을 인게임에 적용하는 실습을 했습니다.",
-    highlights: [],
-    tech: ["Unity", "C#", "2D"],
-    links: {}
-  },
-  {
-    id: "fart-car", detail: false,
-    title: "방구차",
-    subtitle: "고전 아케이드 모작 (게임잼)",
-    status: "게임잼", released: false, team: "solo",
-    period: "2026.09.16 – 2026.09.18 (약 2일)",
-    members: "1인 개발",
-    myRole: "",
-    video: "", thumb: "", scene: "d",
-    summary: "고전 아케이드 게임을 <b>2일 동안 혼자</b> 모작한 게임잼 작품입니다.",
-    highlights: [],
-    tech: ["Unity 6", "C#", "2D"],
-    links: {}
   }
 ];
