@@ -5,28 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>게임 클라이언트 개발자 포트폴리오</title>
 <meta name="description" content="Unity 게임 클라이언트 개발자 포트폴리오">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261229">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300..900&display=swap">
+<link rel="stylesheet" href="assets/css/style.css?v=20261229b">
 </head>
 <body>
 
-<!-- HOME: 소개 + 대표 영상 자동재생 -->
+<!-- HOME: 소개 + 대표 영상 배경 재생 -->
 <header class="hero" id="home">
-  <div class="wrap">
-    <div id="heroText"></div>
-    <div class="showcase" id="showcase">
-      <div class="frameG"><div class="frameIn">
-        <div class="screen">
-          <div id="scScreen"></div>
-          <div class="badge">GAMEPLAY · 자동재생</div>
-        </div>
-        <div class="progress" id="scBar"><i></i></div>
-        <div class="scBar"><span class="l">NOW PLAYING</span><a class="m" id="scTitle" href="#"></a><span class="r" id="scCount">01 / 01</span></div>
-      </div></div>
-      <div class="below">
-        <span id="scLine"></span>
-        <div class="ctrls"><button id="scPrev" aria-label="이전 프로젝트">←</button><button id="scPP" aria-label="재생/일시정지">❚❚</button><button id="scNext" aria-label="다음 프로젝트">→</button></div>
+  <div class="heroBg" id="heroBg" aria-hidden="true">
+    <div class="stage"><div class="poster" id="scPoster"></div><div id="scScreen"></div></div>
+  </div>
+  <div class="wrap heroMain" id="heroText"></div>
+  <div class="wrap heroNav" id="heroNav">
+    <div class="tabs" id="scTabs"></div>
+    <div class="side">
+      <div class="ctrls">
+        <button id="scPrev" aria-label="이전 프로젝트"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+        <button id="scPP" aria-label="일시정지"><svg viewBox="0 0 24 24"><path class="pa" d="M9 6.5v11M15 6.5v11"/><path class="pl" d="M8.5 6v12l9.5-6z"/></svg></button>
+        <button id="scNext" aria-label="다음 프로젝트"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
       </div>
+      <div class="go"><a id="scMore" href="#">상세 보기</a><a id="scYt" href="#" target="_blank" rel="noopener">YouTube ↗</a></div>
     </div>
   </div>
 </header>
@@ -46,8 +45,8 @@
 
 <div id="footer"></div>
 
-<script src="assets/js/data.js?v=20261229"></script>
-<script src="assets/js/common.js?v=20261229"></script>
-<script src="assets/js/main.js?v=20261229"></script>
+<script src="assets/js/data.js?v=20261229b"></script>
+<script src="assets/js/common.js?v=20261229b"></script>
+<script src="assets/js/main.js?v=20261229b"></script>
 </body>
 </html>

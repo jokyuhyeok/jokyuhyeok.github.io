@@ -23,7 +23,7 @@ const PROFILE = {
     { value: "8인 동기화", label: "멀티플레이" }
   ],
   tags: ["Unity 6", "C#", "Photon / NGO", "Game Client"],
-  email: "you@example.com",
+  email: "kjho3554@gmail.com",
   github: "https://github.com/jokyuhyeok",
   blog: "",                           // 없으면 비워 두기
   resume: "",                         // 이력서 PDF 경로 (예: assets/media/resume.pdf)
@@ -74,7 +74,7 @@ const PROJECTS = [
     members: "5인 (기획 1 · 클라이언트 4)",
     myRole: "근거리 플레이어 · 3D 모델링",
     video: "https://youtu.be/xRq9ohJxHfI",
-    videoEmbed: false,                // 이 영상은 유튜브에서 '퍼가기'가 막혀 있어 썸네일 + 링크로 보여 줌 (퍼가기 허용 후 지우기)
+    heroColor: ["#14131b", "#2b2738", "#c9bdf0"],    // 메인 첫 화면 바탕색 [기본색, 밝은 색, 직함·버튼의 연한 색]. 게임 분위기에 맞춰 고르기
     thumb: "",
     scene: "e",
     gallery: [],
@@ -176,6 +176,7 @@ const PROJECTS = [
     members: "4인 개발",
     myRole: "적 몬스터 · 보스 몬스터",
     video: "https://youtu.be/AwU4q6FPzss",
+    heroColor: ["#12151c", "#252c3a", "#afc8f0"],
     thumb: "",
     scene: "d",
     gallery: [],
@@ -247,6 +248,7 @@ const PROJECTS = [
     members: "1인 개발",
     myRole: "기획 · 클라이언트 · 서버",
     video: "assets/media/kingdom/play.mp4",
+    heroColor: ["#121819", "#253331", "#aedcc6"],
     thumb: "",
     scene: "a",
     gallery: ["assets/media/kingdom/shot1.jpg", "assets/media/kingdom/shot2.jpg", "assets/media/kingdom/shot3.jpg"],

@@ -20,7 +20,8 @@ const ytThumb = src => ytId(src) ? `https://i.ytimg.com/vi/${ytId(src)}/hqdefaul
 function mediaHTML(src, scene = "a", opts = {}) {
   const yt = ytId(src);
   if (yt && opts.embed) {
-    const q = opts.autoplay ? "autoplay=1&mute=1&" : "";
+    const q = (opts.autoplay ? "autoplay=1&mute=1&" : "")
+      + (opts.background ? `controls=0&disablekb=1&iv_load_policy=3&enablejsapi=1&origin=${encodeURIComponent(location.origin)}&` : "");
     return `<div class="media"><iframe src="https://www.youtube.com/embed/${yt}?${q}rel=0&playsinline=1" title="플레이 영상" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>`;
   }
   if (yt) src = ytThumb(src);                       // 카드에서는 유튜브 썸네일 이미지
