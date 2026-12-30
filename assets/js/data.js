@@ -23,7 +23,7 @@ const PROFILE = {
     { value: "8인 동기화", label: "멀티플레이" }
   ],
   tags: ["Unity 6", "C#", "Photon / NGO", "Game Client"],
-  email: "kjho3554@gmail.com",
+  email: "khjo3554@gmail.com",
   github: "https://github.com/jokyuhyeok",
   blog: "",                           // 없으면 비워 두기
   resume: "",                         // 이력서 PDF 경로 (예: assets/media/resume.pdf)
@@ -67,6 +67,7 @@ const PROJECTS = [
     members: "5인 (기획 1 · 클라이언트 4)",
     myRole: "근거리 플레이어 · 3D 모델링",
     video: "https://youtu.be/xRq9ohJxHfI",
+    heroVideo: "assets/media/hero/magic-mayhem.mp4",  // 메인 첫 화면에서만 쓰는 짧은 인게임 영상 (같은 이름의 .jpg 가 첫 장면). 없으면 video 사용
     heroColor: ["#14131b", "#2b2738", "#c9bdf0"],    // 메인 첫 화면 바탕색 [기본색, 밝은 색, 직함·버튼의 연한 색]. 게임 분위기에 맞춰 고르기
     bg: "assets/media/bg/magic-mayhem.jpg",   // 메인에서 커서를 올렸을 때 페이지 배경이 되는 장면
     topics: [                         // 상세 창의 탭. items 는 아래 features / troubles 의 title. title 이 highlights 와 같으면 그 설명을 함께 보여 줌
@@ -176,6 +177,7 @@ const PROJECTS = [
     members: "4인 개발",
     myRole: "적 몬스터 · 보스 몬스터",
     video: "https://youtu.be/AwU4q6FPzss",
+    heroVideo: "assets/media/hero/recoil-rush.mp4",
     heroColor: ["#12151c", "#252c3a", "#afc8f0"],
     bg: "assets/media/bg/recoil-rush.jpg",
     topics: [
@@ -255,6 +257,7 @@ const PROJECTS = [
     members: "1인 개발",
     myRole: "기획 · 클라이언트 · 서버",
     video: "assets/media/kingdom/play.mp4",
+    heroVideo: "assets/media/hero/kingdom.mp4",
     heroColor: ["#121819", "#253331", "#aedcc6"],
     bg: "assets/media/bg/kingdom.jpg",
     topics: [

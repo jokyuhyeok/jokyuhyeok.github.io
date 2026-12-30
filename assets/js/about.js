@@ -1,5 +1,5 @@
 // 소개 · 이력 페이지: 01 About → 02 Career & Contact
-$("#footer").outerHTML = footerHTML();
+$("#footer").outerHTML = footerHTML(false);
 const P = PROFILE;
 
 /* ---------- 01 About ---------- */
@@ -15,7 +15,7 @@ $("#infos").innerHTML = [
   P.email && info("mail", "이메일", P.email),
   P.school && info("pin", "학교 / 전공", P.school)
 ].filter(Boolean).join("");
-$("#strengths").innerHTML = (P.strengths || []).map(s => `<div class="str"><h4>${esc(s.title)}</h4><p>${s.desc}</p></div>`).join("");
+$("#strengths").innerHTML = (P.strengths || []).map(s => `<div class="str"><h3>${esc(s.title)}</h3><p>${s.desc}</p></div>`).join("");
 
 /* ---------- 02 Career & Contact ---------- */
 if (!(P.career || []).some(g => g.items && g.items.length)) {   // 이력이 비어 있으면 연락처 섹션으로
@@ -23,7 +23,7 @@ if (!(P.career || []).some(g => g.items && g.items.length)) {   // 이력이 비
   $("#career .secHead h2").textContent = "Contact";
 }
 $("#careerList").innerHTML = (P.career || []).filter(g => g.items && g.items.length).map(g => `
-  <div class="tl"><h4>${esc(g.group)}</h4><ol>${g.items.map(it =>
+  <div class="tl"><h3>${esc(g.group)}</h3><ol>${g.items.map(it =>
     `<li><div class="p">${esc(it.period)}</div><strong>${esc(it.title)}</strong><span>${esc(it.desc || "")}</span></li>`).join("")}</ol></div>`).join("");
 $("#contactList").innerHTML = [
   P.email && info("mail", "Email", P.email, "mailto:" + P.email),

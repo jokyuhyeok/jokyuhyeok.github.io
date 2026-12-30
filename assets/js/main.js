@@ -41,8 +41,10 @@ function applyTint() {
   const items = PROJECTS.filter(p => p.featured);
   if (!items.length) { $("#heroBg").remove(); $("#heroNav").remove(); return; }
   const screen = $("#scScreen"), stage = $(".stage"), pp = $("#scPP");
-  const isYt = p => ytId(p.video) && p.videoEmbed !== false;
-  let idx = 0, paused = false, t = 0, player = null, started = false;
+  const src = p => p.heroVideo || p.video;                   // 첫 화면용 짧은 영상이 있으면 그것을 재생
+  const posterOf = p => p.heroVideo ? p.heroVideo.replace(/\.mp4$/, ".jpg") : ytThumb(p.video) || (p.gallery || [])[0] || "";
+  const isYt = p => ytId(src(p)) && p.videoEmbed !== false;
+  let idx = 0, paused = false, away = false, t = 0, player = null, started = false;   // away: 첫 화면이 스크롤로 안 보이는 동안
 
   function setPaused(v) {
     paused = v;
@@ -50,13 +52,24 @@ function applyTint() {
     pp.setAttribute("aria-label", v ? "재생" : "일시정지");
   }
 
+  // 다음 게임 영상을 미리 받아 두어 넘어갈 때 끊기지 않게
+  const kept = {};
+  function preload(p) {
+    if (!p.heroVideo || kept[p.id]) return;
+    const v = kept[p.id] = document.createElement("video");
+    v.muted = true; v.preload = "auto"; v.src = p.heroVideo;
+    new Image().src = posterOf(p);
+  }
+
   function show(i) {
     idx = (i + items.length) % items.length;
-    const p = items[idx], poster = ytThumb(p.video) || (p.gallery || [])[0] || "";
+    const p = items[idx], poster = posterOf(p);
     t = 0; player = null; started = false; setPaused(false);
     stage.classList.remove("ready");
     tint.playing = p; applyTint();
     $("#scPoster").style.backgroundImage = poster ? `url("${poster}")` : "";
+    $("#scTitle").textContent = p.title;
+    $("#scLine").textContent = p.showcaseLine || p.subtitle || "";
     $("#scMore").href = projUrl(p);
     $("#scMore").hidden = p.detail === false;
     $("#scMore").setAttribute("aria-label", `${p.title} 상세 보기`);
@@ -64,12 +77,13 @@ function applyTint() {
     $("#scYt").href = p.video || "#";
     $("#scYt").hidden = !ytId(p.video);
 
-    screen.innerHTML = mediaHTML(p.video, p.scene, { autoplay: true, background: true, embed: p.videoEmbed !== false });
+    screen.innerHTML = mediaHTML(src(p), p.scene, { autoplay: true, background: true, embed: p.videoEmbed !== false });
     const begin = () => { started = true; stage.classList.add("ready"); };
     const v = $("video", screen), frame = $("iframe", screen);
     if (v) {
       v.loop = items.length === 1;
       v.addEventListener("playing", begin);
+      v.addEventListener("canplaythrough", () => preload(items[(idx + 1) % items.length]), { once: true });
       v.addEventListener("ended", () => show(idx + 1));
       v.play().catch(() => {});
     } else if (frame) {
@@ -77,7 +91,7 @@ function applyTint() {
       loadYt().then(YT => {
         if (!frame.isConnected) return;                    // 그사이 다른 영상으로 넘어감
         const pl = new YT.Player(frame, { events: {
-          onReady: () => { if (!frame.isConnected) return; player = pl; pl.mute(); paused ? pl.pauseVideo() : pl.playVideo(); },
+          onReady: () => { if (!frame.isConnected) return; player = pl; pl.mute(); paused || away ? pl.pauseVideo() : pl.playVideo(); },
           onStateChange: e => {
             if (!frame.isConnected) return;
             // 시작할 때 잠깐 뜨는 유튜브 아이콘이 사라진 뒤에 보여 줌 (그동안은 썸네일)
@@ -92,7 +106,7 @@ function applyTint() {
   // 자동으로 다음 게임으로. 유튜브는 p.showSeconds(기본 60초) 보여 준 뒤, 영상이 없으면 8초 뒤 다음으로
   setInterval(() => {
     const p = items[idx], v = $("video", screen);
-    if (paused) return;
+    if (paused || away) return;
     let dur = isYt(p) ? (p.showSeconds || 60) : 8;
     if (v) { t = v.currentTime; dur = v.duration || 0; }
     else if (player && started) { t = player.getCurrentTime(); dur = Math.min(dur, player.getDuration() || dur); }
@@ -109,6 +123,21 @@ function applyTint() {
     else if (player) paused ? player.pauseVideo() : player.playVideo();
   };
   show(0);
+
+  // 아래를 읽는 동안에는 영상과 자동 넘김을 멈추고, 돌아오면 이어서 재생
+  new IntersectionObserver(([e]) => {
+    if (away === !e.isIntersecting) return;
+    away = !e.isIntersecting;
+    if (paused) return;                                    // 직접 멈춘 영상은 그대로 둠
+    const v = $("video", screen);
+    if (v) away ? v.pause() : v.play().catch(() => {});
+    else if (player && away) player.pauseVideo();
+    else if (player) {
+      // 다시 켤 때 뜨는 유튜브 표시는 썸네일로 가렸다가 사라진 뒤에 보여 줌
+      stage.classList.remove("ready"); started = false;
+      player.playVideo();
+    }
+  }).observe(stage);
 })();
 
 /* ---------- Projects: 스크롤로 내려 보는 큰 칸 ---------- */
@@ -117,8 +146,7 @@ function applyTint() {
   const has = p => p.detail !== false;                       // 상세 페이지가 있는 프로젝트
 
   const ib = (href, ic, t) => href ? `<a class="ib" href="${esc(href)}" target="_blank" rel="noopener" title="${t}" aria-label="${t}">${ic}</a>` : "";
-  // 커서를 올리면 이름 자리에 "상세페이지로 이동"이 나타남
-  const goBtn = (href, name) => `<a href="${href}"><span>${name}</span><span class="on" aria-hidden="true">상세페이지로 이동 →</span></a>`;
+  const goBtn = (href, name) => `<a href="${href}">${name}</a>`;
   const html = p => {
     const l = p.links || {}, poster = ytThumb(p.video) || p.thumb || (p.gallery || [])[0] || "";
     return `

@@ -83,7 +83,8 @@ $("#panel").innerHTML = `
     <button class="x" aria-label="닫고 메인으로" title="닫기 (Esc)"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
   ${TABS.map((t, i) => `<div class="pane" ${TROUBLE ? "" : `role="tabpanel" aria-labelledby="tab${i}"`} id="pane${i}">${t.html}</div>`).join("")}
-  ${NAV.length > 1 ? `<nav class="more">${go(at(-1), "← 이전 프로젝트")}${go(at(1), "다음 프로젝트 →")}</nav>` : ""}`;
+  ${NAV.length > 1 ? `<nav class="more">${go(at(-1), "← 이전 프로젝트")}${go(at(1), "다음 프로젝트 →")}</nav>` : ""}
+  ${footerHTML()}`;
 
 function openTab(n, user) {
   if (!TABS[n]) n = 0;
