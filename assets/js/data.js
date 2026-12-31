@@ -374,21 +374,109 @@ const PROJECTS = [
     ]
   },
 
-  /* ---- 아래는 목록 카드만 (detail: false) ---- */
   {
-    id: "witch-hunter", detail: false,
+    id: "witch-hunter",
+    featured: true,
     title: "Witch Hunter",
-    subtitle: "LLM을 적용한 AI 상호작용 게임",
+    subtitle: "LLM 추리 게임 (PC)",
+    showcaseLine: "질문을 직접 입력해 용의자를 심문하고 마녀를 찾는 LLM 추리 게임",
     status: "팀 프로젝트", released: false, team: "team",
     period: "2025.03.21 – 2025.06.13 (약 12주)",
-    members: "4인 개발",
+    members: "4인 (기획 1 · 클라이언트 2 · LLM 2)",
     myRole: "LLM 연구 · AI 폴리싱 · DB",
-    video: "", thumb: "", scene: "c",
-    summary: "인게임에 AI를 적용해 <b>AI와 직접 상호작용할 수 있는 게임</b>을 만들었습니다. LLM을 게임 안에 적용하는 방안을 연구·설계하고 실제로 적용했습니다.",
-    highlights: [],
-    tech: ["Unity", "C#", "LLM"],
-    links: {}
+    video: "assets/media/witch-hunter/play.mp4",
+    heroVideo: "assets/media/witch-hunter/play.mp4",
+    heroColor: ["#17140f", "#33291c", "#e6cfa3"],
+    bg: "assets/media/bg/witch-hunter.jpg",
+    topics: [
+      { title: "게임 흐름과 LLM", items: ["게임 흐름에 따른 LLM 활용", "용의자 중에 마녀가 없는 판이 생길 수 있었다"] },
+      { title: "NPC 응답 파이프라인", items: ["LangGraph 기반 NPC 응답 파이프라인", "LLM 응답 형식이 흔들려 게임이 멈출 수 있었다"] },
+      { title: "벡터 DB 기억", items: ["벡터 DB로 만든 NPC의 기억"] },
+      { title: "토큰 최적화", items: ["토큰 최적화", "토큰 최적화 재검증: 기억 누락 발견부터 단계별 절감까지"] },
+      { title: "무너지는 거짓말", items: ["감정에 따라 무너지는 거짓말"] }
+    ],
+    thumb: "",
+    scene: "c",
+    gallery: ["assets/media/witch-hunter/shot1.jpg", "assets/media/witch-hunter/shot2.jpg"],
+    summary: "질문을 직접 입력해 용의자 5명을 심문하고 마녀를 찾는 <b>LLM 추리 게임</b>. NPC 응답 구조를 함께 설계하고, <b>벡터 DB · 토큰 최적화 · 대사 품질</b>을 맡았습니다.",
+    highlights: [
+      { title: "NPC 응답 파이프라인", desc: "입력 필터부터 저장까지 <b>5단계</b>로 나눈 응답 구조 (LangGraph, 2인 공동)" },
+      { title: "토큰 최적화", desc: "<b>기억 선별 · 답변 길이 제한 · 모델 분리</b>로 불필요한 토큰 줄이기" },
+      { title: "무너지는 거짓말", desc: "스트레스와 불안이 쌓일수록 <b>마녀의 거짓말이 흔들리는</b> 대사 설계" }
+    ],
+    tech: ["Unity 2021.3", "C#", "Python", "FastAPI", "LangGraph", "ChromaDB", "OpenAI API"],
+    links: { github: "", video: "", store: "" },
+
+    overview: "15세기 유럽 마을에 온 이단 심문관이 되어, 용의자 5명 사이에 숨은 마녀를 찾는 추리 게임입니다. 주민과 대화하고 심문하며, 증거를 모아 마지막 재판에서 마녀를 지목합니다. 마을과 사건, 용의자, 대사를 LLM이 만들어 플레이할 때마다 이야기가 달라집니다.",
+    myWork: [
+      "NPC 응답 파이프라인 설계 (LangGraph, 2인 공동)",
+      "ChromaDB 연동 · NPC별 대화와 이동 경로 저장",
+      "기억 선별 · 답변 길이 제한 · 모델 분리로 토큰 최적화",
+      "감정 단계별 대사 규칙과 성격 14종 · 말투 설계",
+      "용의자 이름 · 성별 · 연령 · 소개글 생성 프롬프트 개선"
+    ],
+
+    features: [
+      { title: "게임 흐름에 따른 LLM 활용", desc: "사건 생성 → 증거 → 대화 → 재판 · 2인 공동",
+        media: "assets/media/witch-hunter/flow.mp4", scene: "c",
+        detail: "게임이 진행되는 단계마다 LLM이 필요한 내용을 만듭니다.<br><br>· <b>새 게임</b>: 마을과 사건, 용의자 5명을 JSON으로 생성<br>· <b>하루 시작</b>: NPC의 이동 경로와, 마녀의 경로를 바탕으로 한 증거 생성<br>· <b>대화와 심문</b>: 직접 입력한 질문과 제출한 증거에 맞는 대사 생성<br>· <b>최종 재판</b>: 용의자 5명의 최종 발언 생성<br><br>저는 용의자가 비슷하게 나오지 않도록 <b>성격을 3종에서 14종으로 늘리고</b>, 성별과 연령을 추가하고, 이름과 소개글의 생성 규칙을 다듬었습니다." },
+      { title: "LangGraph 기반 NPC 응답 파이프라인", desc: "필터 → 감정 → 기억 → 답변 → 저장 · 2인 공동",
+        media: "assets/media/witch-hunter/pipeline.png", scene: "c",
+        detail: "질문 하나를 다섯 단계로 나눠 처리합니다. 단계마다 역할이 하나라서, 프롬프트나 모델을 바꿀 때 해당 단계만 고치면 됩니다.<br><br>시대에 맞지 않는 질문은 첫 단계에서 걸러 이유를 돌려주고, 남은 LLM 호출은 건너뜁니다.<br><br>Unity는 로컬 <b>FastAPI</b> 서버에 HTTP로 질문을 보내고, 콜백으로 답변을 받아 대화창에 출력합니다." },
+      { title: "벡터 DB로 만든 NPC의 기억", desc: "ChromaDB · NPC별 저장과 검색",
+        media: "assets/media/witch-hunter/memory.mp4", scene: "c",
+        detail: "NPC가 한 말과 다녀온 장소를 <b>ChromaDB</b>에 문장으로 저장합니다. NPC 이름을 메타데이터로 함께 넣어, 다른 인물의 기억이 섞이지 않게 검색합니다.<br><br>최종 재판에서는 NPC마다 관련 기억을 최대 3개씩 찾아 <b>최종 발언을 만드는 재료</b>로 씁니다." },
+      { title: "토큰 최적화", desc: "기억 선별 · 길이 제한 · 모델 분리",
+        lang: "Python",
+        code: "# 검색한 기억에 점수를 매겨 상위 3개만 사용\nfor m in memories:\n    score = 0\n    if npc_name and npc_name in m:\n        score += 2              # 본인과 관련된 기억\n    if \"사회자\" in m:\n        score += 1              # 마을과 사건 설정\n    score += len(m) / 50        # 정보량\n    scored.append((score, m))\n\nsorted_memories = sorted(scored, key=lambda x: x[0], reverse=True)\nselected = [mem for _, mem in sorted_memories[:max_len]]",
+        detail: "질문할 때마다 LLM을 세 번 호출하기 때문에, 프롬프트가 길어지면 비용과 대기 시간이 함께 늘어납니다. 세 가지 방법으로 줄이도록 설계했습니다.<br><br>· <b>기억 선별</b>: 검색한 기억 5개 중 3개, 최근 대화 5개 중 2개만 고르기<br>· <b>답변 길이 제한</b>: 짧은 2문장, 최대 3문장. 대화창에서 읽기도 편해짐<br>· <b>모델 분리</b>: 대사에는 상위 모델(GPT-4), 필터와 감정 판정에는 가벼운 모델(GPT-3.5) 사용" },
+      { title: "감정에 따라 무너지는 거짓말", desc: "스트레스 · 불안 3단계 · 시민과 마녀 분리",
+        media: "assets/media/witch-hunter/lie.mp4", scene: "c",
+        detail: "압박하는 질문을 받으면 NPC의 스트레스와 불안(0~100)이 오르고, 수치에 따라 대사가 세 단계로 달라집니다.<br><br>· <b>시민</b>: 말투는 격해져도 내용은 끝까지 사실<br>· <b>마녀</b>: 침착한 거짓말 → 장황한 변명과 모순 → 문장이 끊기며 거짓말이 무너짐<br><br>시민과 마녀의 규칙을 따로 두어, <b>말의 앞뒤가 맞는지가 추리의 단서</b>가 되게 했습니다.<br><br>영상의 베르나르는 “왜 우물에 갔겠어?”라고 되묻더니, 심문에서 압박하자 매일 우물 옆을 지나간다고 말합니다. 이 판의 마녀였습니다." }
+    ],
+
+    // wip: true 는 아직 진행 중인 문제. 고치고 측정한 뒤 after / fix / verify / result / metrics 를 채우고 wip 을 지우기
+    troubles: [
+      {
+        title: "토큰 최적화 재검증: 기억 누락 발견부터 단계별 절감까지",
+        before: "토큰은 적지만 NPC가 앞의 말을 잊음",
+        after: "기억을 연결한 뒤 단계별로 절감 (진행 중)",
+        symptom: "프롬프트를 짧게 유지해 토큰은 적었지만, NPC가 <b>앞에서 한 말을 이어 가지 못했습니다.</b>",
+        cause: "검색한 기억과 최근 대화를 골라 두고도, 답변 프롬프트에 <b>그 내용을 넣을 자리가 없었습니다.</b> 토큰이 적었던 데에는 기억이 빠진 영향도 있었습니다. 마을과 사건 설정도 읽는 위치가 실제 파일과 달라 DB에 저장되지 않았습니다.",
+        fix: "<b>진행 중입니다.</b> 기억을 모두 연결한 상태를 기준으로 잡고, 기억 선별과 답변 길이 제한을 하나씩 켜며 줄입니다.",
+        verify: "같은 모델과 같은 질문으로 단계마다 입력·출력 토큰과 앞 대화와의 일치 여부를 잴 예정입니다. 결과는 측정한 뒤 추가합니다.",
+        lang: "Python",
+        code: "# 기억과 대화를 골라서 넘기지만\nprompt = template.format(\n    memory=memory_text,\n    history=history_text,\n    question=question, ...\n)\n\n# 템플릿에는 {memory}, {history} 자리가 없어 조용히 버려짐",
+        wip: true,
+        metrics: []
+      },
+      {
+        title: "용의자 중에 마녀가 없는 판이 생길 수 있었다",
+        before: "겹치는 인물을 무작위로 빼고 남은 인물을 복제",
+        after: "마녀는 남기고 부족한 인원만 새로 생성 (진행 중)",
+        symptom: "사건을 만들 때 <b>마녀가 빠지거나 같은 인물이 두 번 나올 수 있는 문제</b>를 코드 점검에서 발견했습니다.",
+        cause: "성별과 연령이 같은 인물을 2명까지만 남기는 과정에서 <b>누가 마녀인지 확인하지 않았고</b>, 빈자리는 남은 인물을 복제해 채웠습니다.",
+        fix: "<b>진행 중입니다.</b> 마녀는 항상 남기고, 부족한 인원은 복제하지 않고 새로 만들도록 바꿉니다.",
+        verify: "겹치는 상황을 2만 번 돌려 보니, 3명이 겹치면 약 20%, 4명이 겹치면 약 40%에서 마녀가 빠졌습니다. 고친 뒤 같은 방법으로 다시 확인합니다.",
+        lang: "Python",
+        code: "for group in seen.values():\n    if len(group) > 2:\n        trimmed.extend(random.sample(group, 2))   # 마녀도 빠질 수 있음\n    else:\n        trimmed.extend(group)\n\nwhile len(trimmed) < 5:\n    trimmed.append(random.choice(trimmed))        # 같은 인물이 복제됨",
+        wip: true,
+        metrics: []
+      },
+      {
+        title: "LLM 응답 형식이 흔들려 게임이 멈출 수 있었다",
+        before: "응답이 항상 올바른 JSON이라고 가정",
+        after: "형식 검사 → 재시도 → 기본 데이터 (진행 중)",
+        symptom: "NPC의 이동 경로를 LLM이 JSON으로 만드는데, 형식이 깨지면 <b>다음 날로 넘어가지 못할 수 있는 문제</b>를 코드 점검에서 발견했습니다. 대사에 영어 지문이 섞여 나오는 경우도 있었습니다.",
+        cause: "서버는 JSON을 읽지 못하면 빈 데이터를 돌려주는데, Unity는 그 안에 경로가 <b>반드시 있다고 보고</b> 바로 꺼내 씁니다.",
+        fix: "<b>진행 중입니다.</b> 응답의 형식을 먼저 검사하고, 틀리면 다시 요청하고, 그래도 실패하면 기본 데이터로 진행하게 합니다.",
+        verify: "깨진 응답을 일부러 넣어 고치기 전과 후를 비교할 예정입니다.",
+        wip: true,
+        metrics: []
+      }
+    ]
   },
+  /* ---- 아래는 목록 카드만 (detail: false) ---- */
   {
     id: "frash", detail: false,
     title: "Frash",

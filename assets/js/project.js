@@ -34,8 +34,8 @@ const summaryHTML = `
 
 /* ---------- 주제 탭 ---------- */
 const paras = html => (html || "").split(/<br\s*\/?>\s*<br\s*\/?>/i).map(x => `<p>${x}</p>`).join("");
-const codeHTML = c => `<div class="code"><div class="bar">C#</div><pre>${esc(c).replace(/(\/\/.*)$/gm, "<i>$1</i>")}</pre></div>`;
-const shot = x => x.code ? codeHTML(x.code) : x.media ? `<div class="shot">${mediaHTML(x.media, x.scene, { autoplay: true })}</div>` : "";
+const codeHTML = (c, lang = "C#") => `<div class="code"><div class="bar">${esc(lang)}</div><pre>${esc(c).replace(lang === "Python" ? /(# .*)$/gm : /(\/\/.*)$/gm, "<i>$1</i>")}</pre></div>`;
+const shot = x => x.code ? codeHTML(x.code, x.lang) : x.media ? `<div class="shot">${mediaHTML(x.media, x.scene, { autoplay: true })}</div>` : "";
 const row = (k, v, cls = "") => v ? `<div class="${cls}"><dt>${k}</dt><dd>${v}</dd></div>` : "";
 
 const madeHTML = (f, noTitle) => `
@@ -66,7 +66,7 @@ const topicHTML = t => {
   const made = t.list.filter(x => x.kind === "made"), rel = fixes.filter(x => t.list.includes(x));
   const lead = t.desc || ((P.highlights || []).find(h => h.title === t.title) || {}).desc;     // 메인 칸의 설명과 같은 글
   return `<h1>${esc(t.title)}</h1>${lead ? `<p class="lead">${lead}</p>` : ""}${made.map((x, i) => madeHTML(x, !i && x.title === t.title)).join("")}
-    ${rel.length ? `<section class="item"><div class="tagline">이 작업에서 해결한 문제</div><div class="fixList">${fixLinks(rel)}</div></section>` : ""}`;
+    ${rel.length ? `<section class="item"><div class="tagline">${rel.every(x => x.wip) ? "이 작업에서 해결 중인 문제" : "이 작업에서 해결한 문제"}</div><div class="fixList">${fixLinks(rel)}</div></section>` : ""}`;
 };
 const troubleHTML = `<h1>문제 해결</h1>
   ${fixes.length > 1 ? `<div class="fixList">${fixLinks(fixes)}</div>` : ""}
